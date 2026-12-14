@@ -8,6 +8,12 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - El repo es público (Pages): todo lo que se suba es visible. **No poner tareas reales en el archivo** (`SEMILLA` queda vacía): los datos viven en la nube.
 - **Versión visible**: abajo a la derecha (`#app-version`, al final de `index.html`). En cada cambio que se mergea, subir el número en 0.01 y poner la fecha (ej.: `v1.01 · 15/12/26`) y avisarle al usuario el número nuevo.
 
+## Diseño (v1.01)
+- Sin esquinas redondeadas en ningún lado (regla global `border-radius:0!important`).
+- Comentarios: `textarea.auto` crece solo (`field-sizing:content` y, si el navegador no lo soporta, `crecer()` en JS).
+- Encabezado: título y Bajar .csv; la fecha de la reunión va en su propia línea debajo. Debajo, la barra de reuniones (cada reunión tiene sus propias tareas).
+- Cada tarea es una fila de una línea (fecha, nombre, quién aprueba, piezas con equipo y estado, avance) que se abre para editar (`abiertas`, solo en memoria). Franja roja a la izquierda si vence en 3 días o menos.
+
 ## Datos
 - Firestore del proyecto `plantillasform` (el mismo de Plantillas), colección `reunion`, por REST con la API key pública.
 - Cada doc: `{ json: string (la tarea entera en JSON), u: string (fecha ISO de la última edición) }`.

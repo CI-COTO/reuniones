@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@600;700&family=Montserrat:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--ink:#191919;--sub:#666666;--line:#d9dada;--soft:#f4f4f4;--alerta:#fdeceb;--rojo:#e63631;--osc:#b8201c}
-*{box-sizing:border-box;min-width:0}
+*,*::before,*::after{box-sizing:border-box;min-width:0;border-radius:0!important}
 body{margin:0;background:var(--soft);color:var(--ink);font:17px/1.5 Montserrat,Arial,sans-serif;overflow-x:clip}
 h1,h2{font-family:Dosis,'Arial Rounded MT Bold',sans-serif;font-weight:700;line-height:1.05;margin:0}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -20,7 +20,8 @@ button,select,input,textarea{font:inherit;color:inherit}
 
 <style>
 header{background:var(--rojo);color:#fff}
-header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;padding-top:40px;padding-bottom:32px}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between;padding-top:40px;padding-bottom:26px}
+.dia-reu{width:100%;margin-left:-10px}
 header h1{font-size:clamp(38px,5vw,60px)}
 .meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .fecha{font-family:Dosis,sans-serif;font-weight:700;font-size:30px;border-bottom:2px dashed rgba(255,255,255,.6)}
@@ -67,8 +68,8 @@ html{scroll-padding-top:80px}
 <h1>Reunión Diseño &amp; Contenidos</h1>
 <div class="meta">
 <button class="bajar" id="bajar" type="button">Bajar .csv</button>
-<label class="fecha-ed" title="Cambiar la fecha de esta reunión"><span class="fecha" id="fecha"></span><input type="date" id="fecha-in" aria-label="Fecha de la reunión"></label>
 </div>
+<div class="dia-reu"><label class="fecha-ed" title="Cambiar la fecha de esta reunión"><span class="fecha" id="fecha"></span><input type="date" id="fecha-in" aria-label="Fecha de la reunión"></label></div>
 </div>
 </header>
 <nav aria-label="Reuniones y secciones"><div class="wrap">
@@ -80,10 +81,12 @@ html{scroll-padding-top:80px}
 main{padding:8px 0 96px}
 #estado{font-size:14px;color:var(--sub);margin:12px 0 0;min-height:1.4em}
 .grupo{margin-top:36px}
-.gtit{display:inline-flex;flex-direction:column;align-items:flex-end;gap:6px;margin-bottom:20px}
-.gtit h2{font-size:clamp(32px,3.6vw,46px)}
-.gtit i{display:block;width:88px;height:11px;border-radius:9999px;background:var(--rojo)}
-.lista{display:grid;gap:20px}
+#curso{margin-top:8px}
+.gtit{display:flex;align-items:baseline;gap:12px;margin-bottom:0;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.gtit h2{font-size:clamp(30px,3.2vw,40px)}
+.gtit i{font-style:normal;font-weight:600;font-size:15px;color:var(--sub)}
+.lista{display:block;outline:1px solid var(--line);outline-offset:-1px}
+.lista:empty{outline:0}
 .vacio{color:var(--sub);margin:0}
 .tarea{background:var(--bg);border-radius:24px;box-shadow:4px 6px 12px rgba(0,0,0,.08);padding:24px clamp(16px,2.4vw,32px)}
 .tarea.trabada{box-shadow:inset 6px 0 0 var(--rojo),4px 6px 12px rgba(0,0,0,.08)}
@@ -124,6 +127,36 @@ input:focus,select:focus,.nom:focus{outline:2px solid var(--rojo);background:var
 .nueva:hover{background:var(--osc)}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .pz input.venc{color:var(--osc);font-weight:600}
+.tarea{padding:0;box-shadow:none;border-bottom:1px solid var(--line);border-left:5px solid transparent}
+.tarea.urg{border-left-color:var(--rojo)}
+.tarea.trabada{box-shadow:none;border-left-color:var(--ink)}
+.res-t{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,2fr) 130px 24px;gap:16px;align-items:center;padding:14px 18px;cursor:pointer}
+.res-t:hover,.tarea.ab .res-t{background:#fbfbfb}
+.res-t:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.res-t .dia{width:72px;min-height:58px}
+.res-t .dia b{font-size:26px}.res-t .dia span{font-size:11px;margin-top:3px}
+.res-t .dia.sin b{font-size:14px}
+.res-t .dia.urg{background:var(--osc)}
+.rn{font-family:Dosis,sans-serif;font-weight:700;font-size:22px;line-height:1.1}
+.rn.vac{color:var(--sub)}
+.ra{font-size:13px;color:var(--sub);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chp{display:inline-flex;align-items:center;gap:6px;background:var(--soft);padding:2px 9px 2px 2px;font-size:13px;font-weight:500;max-width:100%}
+.chp .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eqb{display:inline-grid;place-items:center;width:20px;height:20px;font-size:11px;font-weight:700;background:#e6e6e6;color:var(--sub);flex:none}
+.eqb.D{background:var(--ink);color:#fff}.eqb.C{background:var(--alerta);color:var(--osc)}
+.pt{width:9px;height:9px;flex:none;background:var(--c)}
+.e0{--c:#bdbdbd}.e1{--c:#e63631}.e2{--c:#f2a33a}.e3{--c:#191919}.e4{--c:#3a9a5b}
+.prog{display:grid;gap:5px;font-size:13px;color:var(--sub);font-weight:600}
+.bar{height:6px;background:var(--soft);display:flex}.bar i{display:block;height:100%;background:var(--c)}
+.chev{width:22px;height:22px;color:var(--sub);transition:transform .2s}
+.tarea.ab .chev{transform:rotate(180deg)}
+.edit{display:none;padding:4px 18px 22px 106px}
+.tarea.ab .edit{display:block}
+.edit .nom{flex:1 1 300px;font-size:28px;padding:4px 8px;margin:0 0 4px -8px}
+.edit .top{gap:10px}
+textarea.auto{resize:none;overflow:hidden;field-sizing:content;min-height:3.2em}
+@media(max-width:760px){.res-t{grid-template-columns:60px minmax(0,1fr) 24px;gap:10px 12px;padding:12px}.res-t .chips,.res-t .prog{grid-column:2/-1}.res-t .dia{width:60px}.res-t .chev{grid-column:3;grid-row:1}.edit{padding:4px 12px 18px}}
 @media(max-width:760px){.cols{display:none}.pz{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.pz .f-p,.pz .f-n,.pz .f-f{grid-column:1/-1}.pz .x{grid-column:3;grid-row:2}}
 </style>
 <main>
@@ -195,6 +228,8 @@ function h(tag,props,kids){
   for(const c of [].concat(kids||[]))if(c!=null)el.append(c);
   return el;
 }
+const AUTO_CSS=window.CSS&&CSS.supports&&CSS.supports('field-sizing','content');
+function crecer(t){if(AUTO_CSS||!t||!t.isConnected)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 function sel(ops,val,on,label){
   const s=h('select',{onchange:on,'aria-label':label});
   for(const o of ops){const [v,t]=Array.isArray(o)?o:[o,o||'Equipo'];s.append(h('option',{value:v,textContent:t}))}
@@ -249,15 +284,38 @@ function filaPieza(id,p,i){
   ]);
 }
 
+/* cada tarea es una fila de una línea; al tocarla se abre para editar (las abiertas se recuerdan mientras dure la visita) */
+const abiertas=new Set();
+const ECL=e=>'e'+Math.max(0,ESTADOS.indexOf(e||'Por empezar'));
+const eqL=e=>e==='Diseño'?'D':e==='Contenidos'?'C':'·';
+function resumenFila(id,d,r){
+  const ps=d.piezas||[];
+  const urg=r.lim&&!r.lista&&(r.lim-hoy)/864e5<=3;
+  const cuenta={};for(const p of ps){const e=p.estado||'Por empezar';cuenta[e]=(cuenta[e]||0)+1}
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','chev');svg.setAttribute('aria-hidden','true');
+  svg.innerHTML='<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/>';
+  const b=h('button',{type:'button',className:'res-t','aria-expanded':String(abiertas.has(id)),onclick:()=>{
+    if(abiertas.has(id))abiertas.delete(id);else abiertas.add(id);pintar(id,true);
+    if(abiertas.has(id))cards.get(id)?.querySelector('.edit .nom')?.focus({preventScroll:true});
+  }},[
+    r.lim?h('div',{className:'dia'+(urg?' urg':'')},[h('b',{textContent:dm(r.lim)}),h('span',{textContent:DIAS[r.lim.getDay()].slice(0,3)})]):h('div',{className:'dia sin'},h('b',{textContent:'Sin fecha'})),
+    h('div',{},[h('div',{className:'rn'+(d.nombre?'':' vac'),textContent:d.nombre||'Tarea sin nombre'}),
+      h('div',{className:'ra',textContent:(d.aprueba?'Aprueba '+d.aprueba:'Sin aprobador')+((d.comentarios||'').trim()?' · 💬':'')+(r.trab?' · Trabada':'')+(r.vencida?' · Vencida':'')})]),
+    h('div',{className:'chips'},ps.filter(p=>p.pieza).length?ps.filter(p=>p.pieza).map(p=>h('span',{className:'chp '+ECL(p.estado),title:(p.equipo?p.equipo+' · ':'')+(p.estado||'Por empezar')},[
+      h('span',{className:'eqb '+eqL(p.equipo),textContent:eqL(p.equipo)}),h('span',{className:'pt'}),h('span',{className:'t',textContent:p.pieza})])):h('span',{className:'ra',textContent:'Sin piezas'})),
+    h('div',{className:'prog'},[(cuenta['Lista']||0)+'/'+ps.length+' listas',h('div',{className:'bar'},ESTADOS.filter(e=>cuenta[e]).map(e=>h('i',{className:ECL(e),style:'width:'+(cuenta[e]/ps.length*100)+'%'})))]),
+    svg
+  ]);
+  return {b,urg};
+}
 function card(id){
-  const d=tareas.get(id),r=info(d);
-  const el=h('article',{className:'tarea'+(r.trab?' trabada':'')},[
+  const d=tareas.get(id),r=info(d),fila=resumenFila(id,d,r);
+  const el=h('article',{className:'tarea'+(r.trab?' trabada':'')+(fila.urg?' urg':'')+(abiertas.has(id)?' ab':'')},[fila.b,h('div',{className:'edit'},[
     h('div',{className:'top'},[
-      r.lim?h('div',{className:'dia'},[h('b',{textContent:dm(r.lim)}),h('span',{textContent:DIAS[r.lim.getDay()]})]):h('div',{className:'dia sin'},h('b',{textContent:'Sin fecha'})),
       h('input',{type:'text',className:'nom',value:d.nombre||'',placeholder:'Tarea','aria-label':'Tarea',oninput:e=>{const v=e.target.value;cambiar(id,x=>{x.nombre=v})}}),
       h('span',{className:r.cls,textContent:r.txt}),
       r.vencida?h('span',{className:'badge borde',textContent:'Vencida'}):null,
-      h('button',{type:'button',className:'x',textContent:'×','aria-label':'Borrar tarea',onclick:()=>borrar(id)})
+      h('button',{type:'button',className:'x',textContent:'×','aria-label':'Borrar tarea',title:'Borrar tarea',onclick:()=>borrar(id)})
     ]),
     h('div',{className:'datos'},[
       h('label',{},['Fecha límite',h('input',{type:'date',value:d.limite||'',onchange:e=>{const v=e.target.value;cambiar(id,x=>{x.limite=v},'luego')}})]),
@@ -270,11 +328,12 @@ function card(id){
       cambiar(id,x=>{(x.piezas=x.piezas||[]).push(piezaVacia())},'ya');
       cards.get(id)?.querySelector('.pieza:last-child .f-p')?.focus();
     }}),
-    h('label',{className:'com'},['Comentarios y próximos pasos',h('textarea',{value:d.comentarios||'',oninput:e=>{const v=e.target.value;cambiar(id,x=>{x.comentarios=v})}})])
-  ]);
-  el.dataset.id=id;
+    h('label',{className:'com'},['Comentarios y próximos pasos',h('textarea',{className:'auto',rows:1,value:d.comentarios||'',oninput:e=>{crecer(e.target);const v=e.target.value;cambiar(id,x=>{x.comentarios=v})}})])
+  ])]);
+  el.dataset.id=id;el.dataset.v=JSON.stringify(d);
+  requestAnimationFrame(()=>el.querySelectorAll('textarea.auto').forEach(crecer));
   el.addEventListener('focusout',()=>setTimeout(()=>{
-    if(sucio.has(id)&&cards.get(id)===el&&!el.contains(document.activeElement))pintar(id,true);
+    if(cards.get(id)===el&&!el.contains(document.activeElement)&&(sucio.has(id)||el.querySelector('.res-t .rn').textContent!==(tareas.get(id)?.nombre||'Tarea sin nombre')||JSON.stringify(tareas.get(id))!==el.dataset.v))pintar(id,true);
   },0));
   return el;
 }
@@ -293,12 +352,12 @@ function pintar(id,forzar){
   if(viejo&&viejo.contains(document.activeElement)&&!forzar){sucio.add(id);return}
   sucio.delete(id);
   let foco=-1;
-  if(viejo&&viejo.contains(document.activeElement))foco=[...viejo.querySelectorAll('input,select,button')].indexOf(document.activeElement);
+  if(viejo&&viejo.contains(document.activeElement))foco=[...viejo.querySelectorAll('input,select,button,textarea')].indexOf(document.activeElement);
   const nuevo=card(id);
   if(viejo)viejo.replaceWith(nuevo);
   cards.set(id,nuevo);
   ubicar(id);
-  if(foco>=0)[...nuevo.querySelectorAll('input,select,button')][foco]?.focus({preventScroll:true});
+  if(foco>=0)[...nuevo.querySelectorAll('input,select,button,textarea')][foco]?.focus({preventScroll:true});
   vacios();
 }
 
@@ -313,6 +372,7 @@ function ubicar(id){
 function vacios(){
   for(const g of document.querySelectorAll('#curso,#viene')){
     const l=g.querySelector('.lista');const v=g.querySelector('.vacio');
+    const n=l.children.length;g.querySelector('.gtit i').textContent=n?n+(n===1?' tarea':' tareas'):'';
     if(!l.children.length&&!v)l.after(h('p',{className:'vacio',textContent:'Nada por ahora.'}));
     if(l.children.length&&v)v.remove();
   }
@@ -446,8 +506,8 @@ document.getElementById('undo').addEventListener('click',()=>{
 for(const b of document.querySelectorAll('[data-nueva]'))b.addEventListener('click',()=>{
   const id=nid();
   tareas.set(id,{nombre:'',limite:'',aprueba:'',reunion:actual,etapa:b.dataset.nueva,creado:Date.now(),piezas:[piezaVacia()]});
-  pending.add(id);pintar(id,true);armar();
-  const c=cards.get(id);c.querySelector('.nom').focus({preventScroll:true});c.scrollIntoView({behavior:'smooth',block:'center'});
+  pending.add(id);abiertas.add(id);pintar(id,true);armar();
+  const c=cards.get(id);c.querySelector('.edit .nom').focus({preventScroll:true});c.scrollIntoView({behavior:'smooth',block:'center'});
   escribir(id);
 });
 
@@ -539,6 +599,6 @@ setInterval(()=>{if(document.visibilityState==='visible')traer()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')traer()});
 }
 </script>
-<div id="app-version" aria-label="Versión de la página">v1.00 · 14/12/26</div>
+<div id="app-version" aria-label="Versión de la página">v1.01 · 14/12/26</div>
 </body>
 </html>
