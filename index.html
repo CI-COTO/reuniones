@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reunión Diseño &amp; Contenidos</title>
+<meta name="claude:search" content="Tablero editable para la reunión semanal de Diseño y Contenidos. Las tareas se dividen en En curso y Lo que viene, cada una con fecha límite, quién aprueba y sus piezas con equipo, estado y fecha límite propia, y un bloque de comentarios y próximos pasos por tarea. Al final arma solo un resumen por equipo para copiar y pegar en Teams. Rojo y blanco, títulos redondeados.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@600;700&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#191919;--sub:#666666;--line:#d9dada;--soft:#f4f4f4;--alerta:#fdeceb;--rojo:#e63631;--osc:#b8201c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:17px/1.5 Montserrat,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Dosis,'Arial Rounded MT Bold',sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--rojo);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;padding-top:40px;padding-bottom:32px}
+header h1{font-size:clamp(38px,5vw,60px)}
+.meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fecha{font-family:Dosis,sans-serif;font-weight:700;font-size:30px;border-bottom:2px dashed rgba(255,255,255,.6)}
+.fecha-ed{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:2px 10px;border-radius:12px;cursor:pointer}
+.fecha-ed:hover,.fecha-ed:focus-within{background:rgba(255,255,255,.18)}
+.fecha-ed input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.bajar{min-height:44px;padding:0 18px;border-radius:9999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.bajar:hover{background:#fff;color:var(--rojo)}
+.bajar:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.apps{display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:flex-end;margin-top:-24px}
+.apps a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:9999px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.apps a:hover{background:#fff;color:var(--rojo)}
+.apps a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (max-width:700px){.apps{margin-top:0;justify-content:flex-start}}
+#app-version{position:fixed;right:8px;bottom:6px;z-index:5;font:600 10px/1.2 Montserrat,system-ui,sans-serif;letter-spacing:.03em;color:#8a8494;opacity:.75;pointer-events:none;user-select:none}
+@media print{#app-version{display:none}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:9999px;color:var(--sub);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:var(--rojo)}
+nav .wrap{align-items:center}
+.reus{display:flex;gap:8px;flex:none}
+.sp{flex:1 0 16px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:9999px;border:2px solid transparent;background:var(--soft);font-weight:600;font-size:16px;white-space:nowrap;cursor:pointer}
+.chip:hover{border-color:var(--rojo)}
+.chip.on{background:var(--rojo);color:#fff}
+.chip.temp{background:#191919;color:#fff}
+.chip.out{position:relative;background:transparent;border-color:var(--rojo);color:var(--rojo)}
+.chip.out:hover,.chip.out:focus-within{background:var(--rojo);color:#fff}
+.chip.out input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.chip:focus-visible,.chip.out:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.pop{position:absolute;top:calc(100% - 4px);z-index:6;background:var(--bg);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:10px;min-width:250px;max-height:min(420px,70vh);overflow-y:auto}
+.pop[hidden]{display:none}
+.pop .mes{font-family:Dosis,sans-serif;font-weight:700;font-size:15px;color:var(--rojo);padding:8px 10px 2px;text-transform:uppercase;letter-spacing:.04em}
+.pop button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:40px;border:0;background:none;padding:6px 10px;border-radius:10px;text-align:left;cursor:pointer;font-size:16px}
+.pop button:hover{background:var(--soft)}
+.pop button.on{background:var(--rojo);color:#fff}
+.pop small{opacity:.7;font-size:13px}
+html{scroll-padding-top:80px}
+</style>
+<header>
+<div class="wrap">
+<div class="apps" aria-label="Otras apps"><a href="https://ci-coto.github.io/carteleras/">Ir a Carteleras</a><a href="https://ci-coto.github.io/plantillas/">Ir a Plantillas</a></div>
+<h1>Reunión Diseño &amp; Contenidos</h1>
+<div class="meta">
+<button class="bajar" id="bajar" type="button">Bajar .csv</button>
+<label class="fecha-ed" title="Cambiar la fecha de esta reunión"><span class="fecha" id="fecha"></span><input type="date" id="fecha-in" aria-label="Fecha de la reunión"></label>
+</div>
+</div>
+</header>
+<nav aria-label="Reuniones y secciones"><div class="wrap">
+<div class="reus" id="reus"></div><span class="sp"></span>
+<a href="#curso">En curso</a><a href="#viene">Lo que viene</a><a href="#resumen">Resumen</a>
+</div><div class="pop" id="pop" hidden></div></nav>
+
+<style>
+main{padding:8px 0 96px}
+#estado{font-size:14px;color:var(--sub);margin:12px 0 0;min-height:1.4em}
+.grupo{margin-top:36px}
+.gtit{display:inline-flex;flex-direction:column;align-items:flex-end;gap:6px;margin-bottom:20px}
+.gtit h2{font-size:clamp(32px,3.6vw,46px)}
+.gtit i{display:block;width:88px;height:11px;border-radius:9999px;background:var(--rojo)}
+.lista{display:grid;gap:20px}
+.vacio{color:var(--sub);margin:0}
+.tarea{background:var(--bg);border-radius:24px;box-shadow:4px 6px 12px rgba(0,0,0,.08);padding:24px clamp(16px,2.4vw,32px)}
+.tarea.trabada{box-shadow:inset 6px 0 0 var(--rojo),4px 6px 12px rgba(0,0,0,.08)}
+.top{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.dia{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:96px;min-height:84px;border-radius:18px;background:var(--rojo);color:#fff;text-align:center;line-height:1}
+.dia b{font-family:Dosis,sans-serif;font-size:38px}
+.dia span{font-size:13px;font-weight:600;margin-top:6px}
+.dia.sin{background:var(--soft);color:var(--sub)}
+.dia.sin b{font-size:20px}
+.nom{flex:1 1 300px;font-family:Dosis,sans-serif;font-weight:700;font-size:34px;line-height:1.1;border:0;border-radius:10px;padding:4px 8px;background:transparent}
+.badge{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:9999px;font-size:15px;font-weight:600;background:var(--soft);white-space:nowrap}
+.badge.rojo{background:var(--rojo);color:#fff}
+.badge.borde{background:transparent;border:2px solid var(--rojo);color:var(--osc)}
+.badge.lista{background:#191919;color:#fff}
+.x{width:44px;height:44px;border:0;border-radius:9999px;background:transparent;color:var(--sub);font-size:24px;line-height:1;cursor:pointer;flex:none}
+.x:hover{background:var(--rojo);color:#fff}
+.datos{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:16px;padding-bottom:16px;border-bottom:3px solid var(--rojo)}
+.datos label{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);font-weight:600}
+.datos input,.datos select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:4px 12px;background:var(--bg);font-size:16px;color:var(--ink);font-weight:400}
+.datos .apr{width:220px}
+.cols,.pz{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1.3fr) 44px;gap:6px;align-items:center}
+.cols{padding:10px 4px 4px;font-size:14px;font-weight:600;color:var(--sub)}
+.pieza{border-bottom:1px solid var(--line);padding:6px 4px}
+.pieza.trab{background:var(--alerta);border-radius:12px}
+.pz input,.pz select,.cm{width:100%;min-height:46px;border:0;border-radius:10px;background:transparent;padding:8px 10px;font-size:17px}
+.pz input:disabled{color:var(--sub)}
+.pieza.trab .nec{font-weight:600;color:var(--osc)}
+.cm{min-height:40px;font-size:15px;color:var(--sub)}
+.cm::placeholder,.pz input::placeholder{color:#9a9a9a}
+input:hover:not(:disabled),select:hover,.nom:hover{background:var(--soft)}
+input:focus,select:focus,.nom:focus{outline:2px solid var(--rojo);background:var(--bg)}
+.mas{margin-top:14px;min-height:44px;padding:0 18px;border-radius:9999px;border:2px solid var(--rojo);background:transparent;color:var(--rojo);font-weight:600;font-size:16px;cursor:pointer}
+.mas:hover{background:var(--rojo);color:#fff}
+.com{display:block;margin-top:18px;font-size:14px;color:var(--sub);font-weight:600}
+.com textarea{display:block;width:100%;margin-top:6px;min-height:80px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;font-weight:400;color:var(--ink);background:var(--bg)}
+.com textarea:focus{outline:2px solid var(--rojo)}
+.nueva{margin-top:20px;min-height:50px;padding:0 24px;border-radius:9999px;border:0;background:var(--rojo);color:#fff;font-weight:600;font-size:17px;cursor:pointer}
+.nueva:hover{background:var(--osc)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pz input.venc{color:var(--osc);font-weight:600}
+@media(max-width:760px){.cols{display:none}.pz{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.pz .f-p,.pz .f-n,.pz .f-f{grid-column:1/-1}.pz .x{grid-column:3;grid-row:2}}
+</style>
+<main>
+<div class="wrap">
+<p id="estado" aria-live="polite"></p>
+<section class="grupo" id="curso"><div class="gtit"><h2>En curso</h2><i></i></div><div class="lista"></div><button class="nueva" type="button" data-nueva="curso">+ Tarea</button></section>
+<section class="grupo" id="viene"><div class="gtit"><h2>Lo que viene</h2><i></i></div><div class="lista"></div><button class="nueva" type="button" data-nueva="viene">+ Tarea</button></section>
+
+<style>
+.res{background:var(--bg);border-radius:24px;padding:24px clamp(16px,2.4vw,32px)}
+.res pre{margin:0;white-space:pre-wrap;font:16px/1.6 Montserrat,Arial,sans-serif;color:var(--ink)}
+.copiar{margin-top:18px;min-height:50px;padding:0 24px;border-radius:9999px;border:0;background:#191919;color:#fff;font-weight:600;font-size:17px;cursor:pointer}
+.copiar:hover{background:var(--rojo)}
+</style>
+<section class="grupo" id="resumen">
+<div class="gtit"><h2>Resumen</h2><i></i></div>
+<div class="res"><pre id="txt"></pre></div>
+
+</section>
+</div>
+</main>
+
+<style>
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#191919;color:#fff;border-radius:9999px;padding:8px 8px 8px 22px;display:flex;align-items:center;gap:14px;font-size:16px;z-index:9}
+#toast[hidden]{display:none}
+#toast button{min-height:40px;padding:0 16px;border-radius:9999px;border:0;background:var(--rojo);color:#fff;font-weight:600;cursor:pointer}
+#toast button[hidden]{display:none}
+</style>
+<div id="toast" hidden><span id="toast-t"></span><button type="button" id="undo">Deshacer</button></div>
+
+<script>
+{
+const EQUIPOS=['','Diseño','Contenidos'];
+const ESTADOS=['Por empezar','En proceso','En revisión','Trabada','Lista'];
+const ETAPAS=[['curso','En curso'],['viene','Lo que viene']];
+const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const hoy=new Date();hoy.setHours(0,0,0,0);
+let hoyTxt='';
+const ponerFecha=dt=>{hoyTxt=DIAS[dt.getDay()]+' '+dt.getDate()+'/'+(dt.getMonth()+1);document.getElementById('fecha').textContent=hoyTxt};
+const iso=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+const fIn=document.getElementById('fecha-in');
+/* cada tarea pertenece a una reunión (fecha AAAA-MM-DD); las cargadas antes de esto son de la del 14/12 */
+const LEGADO='2026-12-14';
+const reu=d=>(d&&typeof d.reunion==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.reunion))?d.reunion:LEGADO;
+let actual=null;const extras=new Set();
+
+const tareas=new Map(),cards=new Map(),timers=new Map(),pending=new Set(),sucio=new Set();
+const estado=document.getElementById('estado');
+let db=null,ok=false,borrado=null,toastT=null;
+const FB={projectId:'plantillasform',apiKey:'AIzaSyCGicwHMaEWCeNmM1GU8G6qH-o5D4R_c5U'};
+const BASE='https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents/reunion';
+const CACHE='reunion.tareas',SUBIDO='reunion.subido';
+/* las tareas viven en la nube (Firestore, colección reunion); el archivo no trae datos porque el repositorio es público */
+const SEMILLA=[];
+function guardarLocal(){try{localStorage.setItem(CACHE,JSON.stringify([...tareas]))}catch(e){}}
+const sinNube='Guardado en esta compu. No se pudo subir a la nube.';
+const nid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,8));
+const fecha=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);return y>1999?new Date(y,m-1,d):null};
+const dm=dt=>dt.getDate()+'/'+(dt.getMonth()+1);
+const piezaVacia=()=>({pieza:'',limite:'',equipo:'',estado:'Por empezar',necesita:'',comentario:''});
+const etapa=d=>(d.etapa==='curso'||d.etapa==='viene')?d.etapa:((d.piezas||[]).some(p=>p.estado&&p.estado!=='Por empezar')?'curso':'viene');
+
+function h(tag,props,kids){
+  const el=document.createElement(tag);
+  for(const k in props||{}){
+    if(k.startsWith('on'))el.addEventListener(k.slice(2),props[k]);
+    else if(k in el)el[k]=props[k];else el.setAttribute(k,props[k]);
+  }
+  for(const c of [].concat(kids||[]))if(c!=null)el.append(c);
+  return el;
+}
+function sel(ops,val,on,label){
+  const s=h('select',{onchange:on,'aria-label':label});
+  for(const o of ops){const [v,t]=Array.isArray(o)?o:[o,o||'Equipo'];s.append(h('option',{value:v,textContent:t}))}
+  s.value=val||'';return s;
+}
+
+function info(d){
+  const ps=d.piezas||[];
+  const trab=ps.some(p=>p.estado==='Trabada');
+  const lista=ps.length>0&&ps.every(p=>p.estado==='Lista');
+  const lim=fecha(d.limite);
+  let txt='Por empezar',cls='badge';
+  if(trab){txt='Trabada';cls='badge rojo'}
+  else if(lista){txt='Lista';cls='badge lista'}
+  else if(ps.some(p=>p.estado&&p.estado!=='Por empezar'))txt='En proceso';
+  return {trab,lista,lim,vencida:lim&&lim<hoy&&!lista,txt,cls};
+}
+
+/* guardar: escribe al rato; repintar: solo cuando hace falta y sin pisar lo que se está escribiendo */
+function cambiar(id,fn,modo){
+  const d=structuredClone(tareas.get(id));fn(d);d.etapa=etapa(d);tareas.set(id,d);
+  clearTimeout(timers.get(id));
+  timers.set(id,setTimeout(()=>escribir(id),modo==='ya'?0:700));
+  if(modo==='ya')pintar(id,true);
+  else if(modo==='luego')sucio.add(id);
+  armar();
+}
+
+function escribir(id){
+  timers.delete(id);
+  const d=tareas.get(id);guardarLocal();if(!d)return;
+  estado.textContent='Guardando…';
+  fetch(BASE+'/'+encodeURIComponent(id)+'?key='+FB.apiKey,{method:'PATCH',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({fields:{json:{stringValue:JSON.stringify(d)},u:{stringValue:new Date().toISOString()}}})})
+    .then(r=>{if(!r.ok)throw new Error(r.status);estado.textContent='Guardado'}).catch(()=>{estado.textContent=sinNube});
+}
+
+function filaPieza(id,p,i){
+  const trab=p.estado==='Trabada';
+  const upd=(k,modo)=>e=>{const v=e.target.value;cambiar(id,d=>{d.piezas[i][k]=v},modo)};
+  return h('div',{className:'pieza'+(trab?' trab':'')},[
+    h('div',{className:'pz'},[
+      h('input',{type:'text',className:'f-p',value:p.pieza||'',placeholder:'Pieza','aria-label':'Pieza',oninput:upd('pieza')}),
+      sel(EQUIPOS,p.equipo,upd('equipo','ya'),'Equipo'),
+      sel(ESTADOS,p.estado||'Por empezar',upd('estado','ya'),'Estado'),
+      h('input',{type:'date',className:'f-f'+((()=>{const f=fecha(p.limite);return f&&f<hoy&&p.estado!=='Lista'})()?' venc':''),value:p.limite||'','aria-label':'Fecha límite de la pieza',title:'Fecha límite de la pieza',onchange:upd('limite','luego')}),
+      h('button',{type:'button',className:'x',textContent:'×','aria-label':'Borrar pieza',onclick:()=>{
+        const antes=structuredClone(tareas.get(id));
+        cambiar(id,d=>{d.piezas.splice(i,1)},'ya');avisar('Pieza borrada',{id,d:antes});
+      }})
+    ])
+  ]);
+}
+
+function card(id){
+  const d=tareas.get(id),r=info(d);
+  const el=h('article',{className:'tarea'+(r.trab?' trabada':'')},[
+    h('div',{className:'top'},[
+      r.lim?h('div',{className:'dia'},[h('b',{textContent:dm(r.lim)}),h('span',{textContent:DIAS[r.lim.getDay()]})]):h('div',{className:'dia sin'},h('b',{textContent:'Sin fecha'})),
+      h('input',{type:'text',className:'nom',value:d.nombre||'',placeholder:'Tarea','aria-label':'Tarea',oninput:e=>{const v=e.target.value;cambiar(id,x=>{x.nombre=v})}}),
+      h('span',{className:r.cls,textContent:r.txt}),
+      r.vencida?h('span',{className:'badge borde',textContent:'Vencida'}):null,
+      h('button',{type:'button',className:'x',textContent:'×','aria-label':'Borrar tarea',onclick:()=>borrar(id)})
+    ]),
+    h('div',{className:'datos'},[
+      h('label',{},['Fecha límite',h('input',{type:'date',value:d.limite||'',onchange:e=>{const v=e.target.value;cambiar(id,x=>{x.limite=v},'luego')}})]),
+      h('label',{},['Aprueba',h('input',{type:'text',className:'apr',value:d.aprueba||'',oninput:e=>{const v=e.target.value;cambiar(id,x=>{x.aprueba=v})}})]),
+      sel(ETAPAS,etapa(d),e=>{const v=e.target.value;cambiar(id,x=>{x.etapa=v;delete x.cerrada},'ya');cards.get(id)?.scrollIntoView({behavior:'smooth',block:'center'})},'Bloque')
+    ]),
+    h('div',{className:'cols','aria-hidden':'true'},['Pieza','Equipo','Estado','Fecha límite',''].map(t=>h('span',{textContent:t}))),
+    h('div',{},(d.piezas||[]).map((p,i)=>filaPieza(id,p,i))),
+    h('button',{type:'button',className:'mas',textContent:'+ Pieza',onclick:()=>{
+      cambiar(id,x=>{(x.piezas=x.piezas||[]).push(piezaVacia())},'ya');
+      cards.get(id)?.querySelector('.pieza:last-child .f-p')?.focus();
+    }}),
+    h('label',{className:'com'},['Comentarios y próximos pasos',h('textarea',{value:d.comentarios||'',oninput:e=>{const v=e.target.value;cambiar(id,x=>{x.comentarios=v})}})])
+  ]);
+  el.dataset.id=id;
+  el.addEventListener('focusout',()=>setTimeout(()=>{
+    if(sucio.has(id)&&cards.get(id)===el&&!el.contains(document.activeElement))pintar(id,true);
+  },0));
+  return el;
+}
+
+function orden(a,b){
+  const A=tareas.get(a),B=tareas.get(b);
+  const fa=fecha(A.limite),fb=fecha(B.limite);
+  if(fa&&fb&&+fa!==+fb)return fa-fb;
+  if(fa&&!fb)return -1;if(fb&&!fa)return 1;
+  return (A.creado||0)-(B.creado||0);
+}
+
+function pintar(id,forzar){
+  const viejo=cards.get(id);
+  if(reu(tareas.get(id))!==actual){if(viejo)viejo.remove();cards.delete(id);sucio.delete(id);vacios();return}
+  if(viejo&&viejo.contains(document.activeElement)&&!forzar){sucio.add(id);return}
+  sucio.delete(id);
+  let foco=-1;
+  if(viejo&&viejo.contains(document.activeElement))foco=[...viejo.querySelectorAll('input,select,button')].indexOf(document.activeElement);
+  const nuevo=card(id);
+  if(viejo)viejo.replaceWith(nuevo);
+  cards.set(id,nuevo);
+  ubicar(id);
+  if(foco>=0)[...nuevo.querySelectorAll('input,select,button')][foco]?.focus({preventScroll:true});
+  vacios();
+}
+
+function ubicar(id){
+  const el=cards.get(id),g=document.querySelector('#'+etapa(tareas.get(id))+' .lista');
+  const ids=[...g.children].map(c=>c.dataset.id).filter(x=>x&&x!==id&&tareas.has(x)).sort(orden);
+  const sig=ids.find(x=>orden(id,x)<0);
+  const ref=sig?cards.get(sig):null;
+  if(el.parentNode!==g||el.nextSibling!==ref)g.insertBefore(el,ref);
+}
+
+function vacios(){
+  for(const g of document.querySelectorAll('#curso,#viene')){
+    const l=g.querySelector('.lista');const v=g.querySelector('.vacio');
+    if(!l.children.length&&!v)l.after(h('p',{className:'vacio',textContent:'Nada por ahora.'}));
+    if(l.children.length&&v)v.remove();
+  }
+}
+
+/* resumen para Teams */
+function armar(){
+  const todas=[...tareas.keys()].filter(id=>reu(tareas.get(id))===actual).sort(orden).map(id=>tareas.get(id));
+  const curso=todas.filter(d=>etapa(d)==='curso'),viene=todas.filter(d=>etapa(d)==='viene');
+  const lim=d=>{const f=fecha(d.limite);return f?'límite '+dm(f):'sin fecha límite'};
+      const nom=d=>d.nombre||'Tarea sin nombre';
+    const limP=(p,d)=>{const f=fecha(p.limite);return f?'límite '+dm(f):lim(d)};
+  const L=['Reunión Diseño & Contenidos, '+hoyTxt];
+  for(const eq of ['Diseño','Contenidos']){
+    const items=[];
+    for(const d of curso)for(const p of d.piezas||[])if(p.equipo===eq&&p.estado!=='Lista'){
+      items.push(nom(d)+', '+(p.pieza||'pieza')+'. '+(p.estado||'Por empezar')+', '+limP(p,d)+'.');
+    }
+    L.push('',eq,...(items.length?items:['Nada pendiente.']));
+  }
+  const trab=[];
+  for(const d of curso)for(const p of d.piezas||[])if(p.estado==='Trabada')
+    trab.push(nom(d)+', '+(p.pieza||'pieza')+(p.equipo?' ('+p.equipo+')':'')+'.'+(d.aprueba?' Aprueba '+d.aprueba+'.':''));
+  if(trab.length)L.push('','Trabado',...trab);
+  const coms=curso.filter(d=>(d.comentarios||'').trim()).map(d=>nom(d)+'. '+d.comentarios.trim());
+  if(coms.length)L.push('','Comentarios y próximos pasos',...coms);
+  const listas=[];
+  for(const d of curso)if(info(d).lista)listas.push(nom(d)+'.');
+  if(listas.length)L.push('','Listo',...listas);
+  if(viene.length)L.push('','Lo que viene',...viene.map(d=>nom(d)+', '+lim(d)+'.'));
+  document.getElementById('txt').textContent=L.join('\n');
+  navReu();
+}
+
+/* reuniones: las tres últimas a la vista, el resto en Anteriores */
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+function reuniones(){
+  const s=new Set(extras);for(const d of tareas.values())s.add(reu(d));
+  if(actual)s.add(actual);if(!s.size)s.add(iso(hoy));
+  return [...s].sort().reverse();
+}
+const pop=document.getElementById('pop');
+let navKey='';
+function navReu(forzar){
+  const R=reuniones(),key=actual+'|'+R.join(',');
+  if(key===navKey&&!forzar)return;navKey=key;
+  const top=R.slice(0,3);
+  const chip=(f,cls)=>h('button',{type:'button',className:'chip'+cls,textContent:'Reunión '+dm(fecha(f)),onclick:()=>elegir(f)});
+  const kids=top.map(f=>{const b=chip(f,f===actual?' on':'');if(f===actual)b.setAttribute('aria-current','true');return b});
+  if(!top.includes(actual)){const b=chip(R[0],' temp');b.textContent='Reunión '+dm(fecha(actual))+'  ×';b.title='Volver a la última reunión';b.setAttribute('aria-current','true');kids.push(b)}
+  if(R.length>3)kids.push(h('button',{type:'button',className:'chip',id:'anteriores',textContent:'Anteriores ▾','aria-haspopup':'true','aria-expanded':String(!pop.hidden),onclick:e=>{e.stopPropagation();pop.hidden?abrirPop(e.currentTarget):cerrarPop()}}));
+  const nIn=h('input',{type:'date','aria-label':'Fecha de la nueva reunión',onclick:()=>{try{nIn.showPicker?.()}catch(e){}},onchange:()=>{const v=nIn.value;nIn.value='';if(fecha(v))nueva(v)}});
+  kids.push(h('label',{className:'chip out',title:'Elegí la fecha de la nueva reunión'},['+ Nueva reunión',nIn]));
+  document.getElementById('reus').replaceChildren(...kids);
+}
+function abrirPop(btn){
+  const R=reuniones();pop.replaceChildren();let mes='';
+  for(const f of R){const dt=fecha(f),m=MESES[dt.getMonth()]+' '+dt.getFullYear();
+    if(m!==mes){mes=m;pop.append(h('div',{className:'mes',textContent:m}))}
+    pop.append(h('button',{type:'button',className:f===actual?'on':'',onclick:()=>{cerrarPop();elegir(f)}},[h('span',{textContent:'Reunión '+dm(dt)}),h('small',{textContent:DIAS[dt.getDay()]})]))}
+  const nv=pop.parentNode.getBoundingClientRect(),b=btn.getBoundingClientRect();
+  pop.style.left=Math.max(8,Math.min(b.left-nv.left,nv.width-266))+'px';
+  pop.hidden=false;btn.setAttribute('aria-expanded','true');
+  (pop.querySelector('button.on')||pop.querySelector('button'))?.focus({preventScroll:true});
+}
+function cerrarPop(){if(pop.hidden)return;pop.hidden=true;const b=document.getElementById('anteriores');b?.setAttribute('aria-expanded','false');}
+document.addEventListener('click',e=>{if(!pop.contains(e.target))cerrarPop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){cerrarPop();document.getElementById('anteriores')?.focus()}});
+document.querySelector('nav .wrap').addEventListener('scroll',cerrarPop);
+
+function elegir(f){
+  actual=f;fIn.value=f;ponerFecha(fecha(f));
+  for(const c of cards.values())c.remove();cards.clear();sucio.clear();
+  for(const id of tareas.keys())if(reu(tareas.get(id))===actual)pintar(id,true);
+  vacios();armar();navReu(true);
+}
+
+/* nueva reunión: se pasan solas las tareas que no estén Listas de la reunión anterior */
+function nueva(f){
+  if(reuniones().includes(f)){avisar('Ya hay una reunión el '+dm(fecha(f))+'.',null);elegir(f);return}
+  const fuente=reuniones().find(x=>x<f);
+  const nuevas=[];
+  if(fuente)for(const [id,d] of tareas)if(reu(d)===fuente&&!info(d).lista){
+    const n=nid(),c=structuredClone(d);c.reunion=f;c.de=id;
+    tareas.set(n,c);pending.add(n);nuevas.push(n);escribir(n);
+  }
+  if(!nuevas.length)extras.add(f);
+  const antes=actual;elegir(f);
+  avisar('Reunión '+dm(fecha(f))+' creada'+(nuevas.length?'. Pasaron '+nuevas.length+' tareas pendientes':''),()=>{
+    for(const n of nuevas){clearTimeout(timers.get(n));timers.delete(n);tareas.delete(n);pending.delete(n);
+      fetch(BASE+'/'+encodeURIComponent(n)+'?key='+FB.apiKey,{method:'DELETE'}).catch(()=>{})}
+    extras.delete(f);guardarLocal();elegir(reuniones().includes(antes)?antes:reuniones()[0]);
+  });
+}
+
+document.getElementById('copiar')?.addEventListener('click',()=>{
+  const pre=document.getElementById('txt'),txt=pre.textContent;
+  const listo=()=>avisar('Resumen copiado',null);
+  const manual=()=>{
+    try{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);
+      if(document.execCommand('copy'))listo();else avisar('Seleccioné el texto. Copialo con Ctrl+C',null)}catch(e){avisar('Seleccioné el texto. Copialo con Ctrl+C',null)}
+  };
+  try{navigator.clipboard.writeText(txt).then(listo,manual)}catch(e){manual()}
+});
+
+function borrar(id){
+  const d=tareas.get(id);
+  clearTimeout(timers.get(id));timers.delete(id);
+  cards.get(id)?.remove();cards.delete(id);tareas.delete(id);pending.delete(id);vacios();armar();
+  guardarLocal();
+  fetch(BASE+'/'+encodeURIComponent(id)+'?key='+FB.apiKey,{method:'DELETE'}).then(r=>{if(!r.ok)throw new Error(r.status)}).catch(()=>{estado.textContent='Se borró en esta compu. No se pudo borrar en la nube.'});
+  avisar('Tarea borrada',{id,d});
+}
+
+function avisar(txt,b){
+  borrado=b;
+  document.getElementById('toast-t').textContent=txt;
+  document.getElementById('undo').hidden=!b;
+  const t=document.getElementById('toast');t.hidden=false;
+  clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;borrado=null},b?6000:2500);
+}
+
+document.getElementById('undo').addEventListener('click',()=>{
+  if(!borrado)return;const b=borrado;borrado=null;
+  document.getElementById('toast').hidden=true;
+  if(typeof b==='function'){b();return}
+  const {id,d}=b;
+  tareas.set(id,d);pending.add(id);pintar(id,true);escribir(id);armar();
+});
+
+for(const b of document.querySelectorAll('[data-nueva]'))b.addEventListener('click',()=>{
+  const id=nid();
+  tareas.set(id,{nombre:'',limite:'',aprueba:'',reunion:actual,etapa:b.dataset.nueva,creado:Date.now(),piezas:[piezaVacia()]});
+  pending.add(id);pintar(id,true);armar();
+  const c=cards.get(id);c.querySelector('.nom').focus({preventScroll:true});c.scrollIntoView({behavior:'smooth',block:'center'});
+  escribir(id);
+});
+
+
+
+function aplicar(snap){
+  ok=true;
+  if(estado.textContent==='Cargando…')estado.textContent='';
+  const vistos=new Set();
+  for(const doc of snap.docs){
+    const id=doc.id;vistos.add(id);pending.delete(id);
+    if(timers.has(id))continue;
+    const d=structuredClone(doc.data());
+    const antes=tareas.get(id);
+    if(antes&&JSON.stringify(antes)===JSON.stringify(d)&&cards.has(id))continue;
+    tareas.set(id,d);pintar(id,false);
+  }
+  for(const id of [...tareas.keys()]){
+    if(!vistos.has(id)&&!pending.has(id)&&!timers.has(id)){cards.get(id)?.remove();cards.delete(id);tareas.delete(id)}
+  }
+  for(const f of [...extras])if([...tareas.values()].some(d=>reu(d)===f))extras.delete(f);
+  if(!reuniones().includes(actual))return elegir(reuniones()[0]);
+  vacios();armar();
+}
+
+fIn.addEventListener('click',()=>{try{fIn.showPicker?.()}catch(e){}});
+fIn.addEventListener('change',()=>{
+  const v=fIn.value;
+  if(!fecha(v)||v===actual){fIn.value=actual;return}
+  if(reuniones().includes(v)){avisar('Ya hay una reunión el '+dm(fecha(v))+'. Te llevé ahí.',null);elegir(v);return}
+  const viejo=actual,ids=[...tareas.keys()].filter(id=>reu(tareas.get(id))===viejo);
+  if(extras.delete(viejo)||!ids.length)extras.add(v);
+  actual=v;for(const id of ids)cambiar(id,x=>{x.reunion=v});
+  elegir(v);avisar('La reunión del '+dm(fecha(viejo))+' ahora es del '+dm(fecha(v)),null);
+});
+
+/* bajar todo en .csv (se abre en Excel) */
+document.getElementById('bajar').addEventListener('click',()=>{
+  const fd=s=>{const f=fecha(s);return f?f.getDate()+'/'+(f.getMonth()+1)+'/'+f.getFullYear():''};
+  const filas=[['Bloque','Tarea','Fecha límite','Aprueba','Pieza','Equipo','Estado','Fecha límite pieza','Comentarios y próximos pasos']];
+  for(const id of [...tareas.keys()].filter(id=>reu(tareas.get(id))===actual).sort(orden)){
+    const d=tareas.get(id),b=etapa(d)==='curso'?'En curso':'Lo que viene';
+    const ps=(d.piezas||[]).length?d.piezas:[{}];
+    ps.forEach((p,k)=>filas.push([b,d.nombre||'',fd(d.limite),d.aprueba||'',p.pieza||'',p.equipo||'',p.pieza||p.estado?(p.estado||''):'',fd(p.limite),k===0?(d.comentarios||''):'']));
+  }
+  const csv='﻿'+filas.map(f=>f.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='reunion-diseno-contenidos-'+actual+'.csv';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+
+/* lo guardado en esta compu aparece enseguida; después se trae lo de la nube */
+let guardadas=null;try{guardadas=localStorage.getItem(CACHE)}catch(e){}
+try{for(const [id,d] of (guardadas?JSON.parse(guardadas):SEMILLA))if(d&&typeof d==='object')tareas.set(id,d)}catch(e){}
+elegir(reuniones()[0]);
+let trayendo=false;
+async function traer(){
+  if(trayendo)return;trayendo=true;
+  try{
+    const docs=[];let tok='';
+    do{
+      const r=await fetch(BASE+'?pageSize=300&key='+FB.apiKey+(tok?'&pageToken='+encodeURIComponent(tok):''));
+      if(!r.ok)throw new Error(r.status);
+      const j=await r.json();
+      for(const x of j.documents||[]){
+        try{const d=JSON.parse(x.fields?.json?.stringValue||'null');if(d&&typeof d==='object')docs.push({id:x.name.split('/').pop(),data:()=>d})}catch(e){}
+      }
+      tok=j.nextPageToken||'';
+    }while(tok);
+    let subido=false;try{subido=!!localStorage.getItem(SUBIDO)}catch(e){}
+    if(!docs.length&&tareas.size&&!subido){
+      /* primera vez: la nube está vacía, se suben las tareas que ya estaban cargadas */
+      const subir=[...tareas.keys()].map(id=>fetch(BASE+'/'+encodeURIComponent(id)+'?key='+FB.apiKey,{method:'PATCH',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({fields:{json:{stringValue:JSON.stringify(tareas.get(id))},u:{stringValue:new Date().toISOString()}}})}).then(r=>{if(!r.ok)throw new Error(r.status)}));
+      await Promise.all(subir);
+      try{localStorage.setItem(SUBIDO,'1')}catch(e){}
+      ok=true;estado.textContent='Guardado';guardarLocal();
+    }else{
+      try{localStorage.setItem(SUBIDO,'1')}catch(e){}
+      aplicar({docs});guardarLocal();
+    }
+  }catch(e){
+    if(estado.textContent==='Cargando…')estado.textContent='';
+  }finally{trayendo=false}
+}
+traer();
+setInterval(()=>{if(document.visibilityState==='visible')traer()},20000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')traer()});
+}
+</script>
+<div id="app-version" aria-label="Versión de la página">v1.00 · 14/12/26</div>
+</body>
+</html>
