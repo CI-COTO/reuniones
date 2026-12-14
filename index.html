@@ -130,7 +130,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .tarea{padding:0;box-shadow:none;border-bottom:1px solid var(--line);border-left:5px solid transparent}
 .tarea.urg{border-left-color:var(--rojo)}
 .tarea.trabada{box-shadow:none;border-left-color:var(--ink)}
-.res-t{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,2fr) 130px 24px;gap:16px;align-items:center;padding:14px 18px;cursor:pointer}
+.res-t{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,2fr) 90px 24px;gap:16px;align-items:center;padding:14px 18px;cursor:pointer}
 .res-t:hover,.tarea.ab .res-t{background:#fbfbfb}
 .res-t:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .res-t .dia{width:72px;min-height:58px}
@@ -291,7 +291,6 @@ const eqL=e=>e==='Diseño'?'D':e==='Contenidos'?'C':'·';
 function resumenFila(id,d,r){
   const ps=d.piezas||[];
   const urg=r.lim&&!r.lista&&(r.lim-hoy)/864e5<=3;
-  const cuenta={};for(const p of ps){const e=p.estado||'Por empezar';cuenta[e]=(cuenta[e]||0)+1}
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','chev');svg.setAttribute('aria-hidden','true');
   svg.innerHTML='<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/>';
   const b=h('button',{type:'button',className:'res-t','aria-expanded':String(abiertas.has(id)),onclick:()=>{
@@ -303,7 +302,7 @@ function resumenFila(id,d,r){
       h('div',{className:'ra',textContent:(d.aprueba?'Aprueba '+d.aprueba:'Sin aprobador')+((d.comentarios||'').trim()?' · 💬':'')+(r.trab?' · Trabada':'')+(r.vencida?' · Vencida':'')})]),
     h('div',{className:'chips'},ps.filter(p=>p.pieza).length?ps.filter(p=>p.pieza).map(p=>h('span',{className:'chp '+ECL(p.estado),title:(p.equipo?p.equipo+' · ':'')+(p.estado||'Por empezar')},[
       h('span',{className:'eqb '+eqL(p.equipo),textContent:eqL(p.equipo)}),h('span',{className:'pt'}),h('span',{className:'t',textContent:p.pieza})])):h('span',{className:'ra',textContent:'Sin piezas'})),
-    h('div',{className:'prog'},[(cuenta['Lista']||0)+'/'+ps.length+' listas',h('div',{className:'bar'},ESTADOS.filter(e=>cuenta[e]).map(e=>h('i',{className:ECL(e),style:'width:'+(cuenta[e]/ps.length*100)+'%'})))]),
+    h('div',{className:'prog',textContent:ps.length===1?'1 pieza':ps.length+' piezas'}),
     svg
   ]);
   return {b,urg};
@@ -599,6 +598,6 @@ setInterval(()=>{if(document.visibilityState==='visible')traer()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')traer()});
 }
 </script>
-<div id="app-version" aria-label="Versión de la página">v1.01 · 14/12/26</div>
+<div id="app-version" aria-label="Versión de la página">v1.02 · 14/12/26</div>
 </body>
 </html>

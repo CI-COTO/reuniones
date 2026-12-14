@@ -12,7 +12,7 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - Sin esquinas redondeadas en ningún lado (regla global `border-radius:0!important`).
 - Comentarios: `textarea.auto` crece solo (`field-sizing:content` y, si el navegador no lo soporta, `crecer()` en JS).
 - Encabezado: título y Bajar .csv; la fecha de la reunión va en su propia línea debajo. Debajo, la barra de reuniones (cada reunión tiene sus propias tareas).
-- Cada tarea es una fila de una línea (fecha, nombre, quién aprueba, piezas con equipo y estado, avance) que se abre para editar (`abiertas`, solo en memoria). Franja roja a la izquierda si vence en 3 días o menos.
+- Cada tarea es una fila de una línea (fecha, nombre, quién aprueba, piezas con equipo y estado, cantidad de piezas) que se abre para editar (`abiertas`, solo en memoria). Franja roja a la izquierda si vence en 3 días o menos.
 
 ## Datos
 - Firestore del proyecto `plantillasform` (el mismo de Plantillas), colección `reunion`, por REST con la API key pública.
