@@ -21,6 +21,9 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - El encabezado es claro (el rojo lo lleva el menú).
 - Al abrir por primera vez en una compu (sin copia local) se va a la última reunión con tareas (`actualAuto`), no a una vacía de hoy.
 
+## Ícono
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: dos globos de diálogo blancos sobre el cuadrado rojo, de la misma familia que los íconos de Carteleras y Plantillas. Se enlazan en el `<head>`.
+
 ## Datos
 - Firestore del proyecto `plantillasform` (el mismo de Plantillas), colección `reunion`, por REST con la API key pública.
 - Cada doc: `{ json: string (la tarea entera en JSON), u: string (fecha ISO de la última edición) }`.
