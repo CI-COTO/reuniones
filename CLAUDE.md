@@ -21,6 +21,12 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - El encabezado es claro (el rojo lo lleva el menú). El h1 (y el de la pantalla de ingreso) va en Montserrat 800 apretada, como el de Plantillas; los títulos de sección siguen en Dosis.
 - Al abrir por primera vez en una compu (sin copia local) se va a la última reunión con tareas (`actualAuto`), no a una vacía de hoy.
 
+## Foto de perfil (v1.05)
+- Pantalla oscura tipo Netflix (`#fotos`) con 9 opciones: Coqui (el perro con chomba de COTO) y 8 ilustraciones. Las imágenes viven en `avatares/<id>.jpg` (256×256); la lista está en `AVATARES` dentro de `index.html`.
+- Aparece una sola vez al entrar (después del nombre, o la primera visita de alguien que ya venía de Plantillas; marca `reunion.fotoVista`). Se cambia tocando la foto del menú.
+- Se guarda en `gastlyos.miAvatar` (mismo navegador y mismo origen que Plantillas, así que Plantillas podría leerla). Sin foto se ve la inicial.
+- Al editar una tarea se guarda `porAv` junto a `por`, y "Última edición" muestra la foto chiquita.
+
 ## Ícono
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: dos globos de diálogo blancos sobre el cuadrado rojo, de la misma familia que los íconos de Carteleras y Plantillas. Se enlazan en el `<head>`.
 

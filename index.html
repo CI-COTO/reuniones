@@ -27,6 +27,11 @@ button,select,input,textarea{font:inherit;color:inherit}
 <label for="l-nom">Tu nombre</label><input class="l-in" id="l-nom" type="text" maxlength="40" autocomplete="name" autocapitalize="words" enterkeyhint="go">
 <div class="l-bots"><button type="button" class="l-no" id="l-no" hidden>Cancelar</button><button type="button" class="l-ok" id="l-ok">Entrar</button></div></div></div>
 </section>
+<section class="fotos" id="fotos" hidden aria-labelledby="f-tit">
+<div class="f-caja"><h1 id="f-tit">Elegí tu foto de perfil</h1><p id="f-sub">Se ve en el menú y en las tareas que editás.</p>
+<div class="f-grilla" id="f-grilla"></div>
+<button type="button" class="f-no" id="f-no">Ahora no</button></div>
+</section>
 <div class="app" id="app" hidden>
 <aside class="side" aria-label="Menú">
 <div class="s-cab"><button type="button" class="s-ham" id="s-ham" aria-expanded="true" aria-label="Contraer el menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="s-marca"><b>Reuniones</b><small>Diseño &amp; Contenidos</small></div></div>
@@ -37,7 +42,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 <a class="s-nav s-ext" href="https://ci-coto.github.io/plantillas/" data-tip="Ir a Plantillas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg><span class="lbl">Plantillas</span></a>
 <a class="s-nav s-ext" href="https://ci-coto.github.io/carteleras/" data-tip="Ir a Carteleras"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg><span class="lbl">Carteleras</span></a>
 </div>
-<div class="s-yo" id="s-yo" data-tip=""><span class="s-av" id="s-av" aria-hidden="true"></span><span><b id="s-nom"></b><small>Usuario de Plantillas</small></span><button type="button" class="s-cam" id="s-cam">Cambiar</button></div>
+<div class="s-yo" id="s-yo" data-tip=""><button type="button" class="s-av" id="s-av" title="Cambiar tu foto de perfil" aria-label="Cambiar tu foto de perfil"></button><span><b id="s-nom"></b><small>Usuario de Plantillas</small></span><button type="button" class="s-cam" id="s-cam">Cambiar</button></div>
 </aside>
 <div class="cuerpo">
 
@@ -117,7 +122,10 @@ header .wrap{padding-top:30px;padding-bottom:18px}
 .s-ext+.s-ext{margin-top:0;border-top:0}
 .s-nav:focus-visible,.s-ham:focus-visible,.s-cam:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .s-yo{margin-top:auto;background:rgba(255,255,255,.15);padding:8px;display:flex;align-items:center;gap:12px;position:relative}
-.s-av{width:40px;height:40px;background:#fff;color:var(--rojo);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.s-av{width:40px;height:40px;background:#fff;color:var(--rojo);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:0;padding:0;cursor:pointer;overflow:hidden}
+.s-av img{width:100%;height:100%;object-fit:cover;display:block}
+.s-av:hover{outline:2px solid #fff;outline-offset:2px}
+.s-av:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .s-yo>span:nth-child(2){flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
 .s-yo b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .s-yo small{font-size:11px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -146,6 +154,25 @@ body[data-vista="resumen"] #resumen,body[data-vista="reuniones"] #lista-reus{mar
 .lr .n{font-size:13px;font-weight:600;color:var(--sub);white-space:nowrap}
 .copiar{border-radius:0}
 .quien{margin:10px 0 0;font-size:12px;color:var(--sub)}
+/* ===== foto de perfil (pantalla oscura, como Netflix) */
+.fotos{position:fixed;inset:0;z-index:40;background:#141414;color:#fff;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.fotos[hidden]{display:none}
+.f-caja{width:100%;max-width:760px;text-align:center}
+.f-caja h1{font-family:Montserrat,Arial,sans-serif;font-weight:800;letter-spacing:-.035em;font-size:clamp(30px,4.4vw,48px);line-height:1.05}
+.f-caja p{color:#b3b3b3;margin:12px 0 34px;font-size:16px}
+.f-grilla{display:grid;grid-template-columns:repeat(5,minmax(0,150px));justify-content:center;gap:24px 20px}
+@media (max-width:900px){.f-grilla{grid-template-columns:repeat(4,minmax(0,150px))}}
+.f-op{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;color:#b3b3b3;font-size:14px;font-weight:600}
+.f-op img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;outline:3px solid transparent;outline-offset:0;transition:transform .15s,outline-color .15s}
+.f-op:hover img,.f-op:focus-visible img{outline-color:#fff;transform:scale(1.04)}
+.f-op:hover,.f-op:focus-visible{color:#fff}
+.f-op:focus{outline:none}
+.f-op.on img,.f-op.on:hover img,.f-op.on:focus-visible img{outline:4px solid var(--rojo)}
+.f-op.on{color:#fff}
+.f-no{margin-top:38px;background:transparent;border:1px solid #808080;color:#b3b3b3;font:600 15px Montserrat,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:12px 26px;cursor:pointer}
+.f-no:hover{border-color:#fff;color:#fff}
+.quien img{width:18px;height:18px;vertical-align:-4px;margin-right:6px;object-fit:cover}
+@media (max-width:560px){.f-grilla{grid-template-columns:repeat(3,1fr);gap:16px 12px}.f-op{font-size:12px}.fotos{align-items:flex-start;padding-top:48px}}
 /* ===== ingreso con nombre (igual que Plantillas) */
 .login{display:flex;min-height:100vh}
 .login[hidden]{display:none}
@@ -401,6 +428,10 @@ const SEMILLA=[];
 function guardarLocal(){try{localStorage.setItem(CACHE,JSON.stringify([...tareas]))}catch(e){}}
 const sinNube='Guardado en esta compu. No se pudo subir a la nube.';
 const NOM_K='gastlyos.miNombre';
+const AV_K='gastlyos.miAvatar',AV_VISTO='reunion.fotoVista';
+const AVATARES=[['coqui','Coqui'],['rulos','Rulos'],['flequillo','Flequillo'],['bigote-gris','Don Bigote'],['gorra','Gorra'],['anteojos','Anteojos'],['rodete','Rodete'],['traje','Traje'],['auriculares','Auriculares']].map(([id,n])=>({id,n}));
+const avSrc=id=>'avatares/'+id+'.jpg';
+const miAvatar=()=>{try{const v=JSON.parse(localStorage.getItem(AV_K)||'""');return AVATARES.some(a=>a.id===v)?v:''}catch(e){return ''}};
 const miNombre=()=>{try{const v=JSON.parse(localStorage.getItem(NOM_K)||'""');return typeof v==='string'?v.trim():''}catch(e){return ''}};
 const nid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,8));
 const fecha=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);return y>1999?new Date(y,m-1,d):null};
@@ -440,7 +471,7 @@ function info(d){
 /* guardar: escribe al rato; repintar: solo cuando hace falta y sin pisar lo que se está escribiendo */
 function cambiar(id,fn,modo){
   const d=structuredClone(tareas.get(id));fn(d);d.etapa=etapa(d);
-  const yo=miNombre();if(yo){d.por=yo;d.porEl=new Date().toISOString()}
+  const yo=miNombre();if(yo){d.por=yo;d.porEl=new Date().toISOString();const av=miAvatar();if(av)d.porAv=av;else delete d.porAv}
   tareas.set(id,d);
   clearTimeout(timers.get(id));
   timers.set(id,setTimeout(()=>escribir(id),modo==='ya'?0:700));
@@ -519,7 +550,7 @@ function card(id){
       cards.get(id)?.querySelector('.pieza:last-child .f-p')?.focus();
     }}),
     h('label',{className:'com'},['Comentarios y próximos pasos',h('textarea',{className:'auto',rows:1,value:d.comentarios||'',oninput:e=>{crecer(e.target);const v=e.target.value;cambiar(id,x=>{x.comentarios=v})}})]),
-    d.por?h('p',{className:'quien',textContent:'Última edición: '+d.por+(fecha((d.porEl||'').slice(0,10))?' · '+cuando(d.porEl):'')}):null
+    d.por?h('p',{className:'quien'},[AVATARES.some(a=>a.id===d.porAv)?h('img',{src:avSrc(d.porAv),alt:''}):null,'Última edición: '+d.por+(fecha((d.porEl||'').slice(0,10))?' · '+cuando(d.porEl):'')]):null
   ])]);
   el.dataset.id=id;el.dataset.v=JSON.stringify(d);
   requestAnimationFrame(()=>el.querySelectorAll('textarea.auto').forEach(crecer));
@@ -796,7 +827,7 @@ function ponerUsuario(){
   const n=miNombre(),lg=document.getElementById('login'),ap=document.getElementById('app');
   lg.hidden=!!n;ap.hidden=!n;
   if(!n){document.getElementById('l-no').hidden=true;document.getElementById('l-tit').textContent='¿Cómo te llamás?';setTimeout(()=>document.getElementById('l-nom').focus(),0);return}
-  document.getElementById('s-av').textContent=n.charAt(0).toUpperCase();
+  pintarAv();
   document.getElementById('s-nom').textContent=n;
   document.getElementById('s-yo').dataset.tip=n+' · mismo usuario que Plantillas';
 }
@@ -805,6 +836,7 @@ function entrar(){
   if(!n){i.focus();return}
   try{localStorage.setItem(NOM_K,JSON.stringify(n))}catch(e){}
   ponerUsuario();
+  if(!miAvatar())abrirFotos(true);
 }
 document.getElementById('l-ok').addEventListener('click',entrar);
 document.getElementById('l-nom').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();entrar()}});
@@ -815,7 +847,28 @@ document.getElementById('s-cam').addEventListener('click',()=>{
   const i=document.getElementById('l-nom');i.value=miNombre();
   document.getElementById('l-no').hidden=false;document.getElementById('app').hidden=true;document.getElementById('login').hidden=false;i.focus();i.select();
 });
-window.addEventListener('storage',e=>{if(e.key===NOM_K)ponerUsuario()});
+window.addEventListener('storage',e=>{if(e.key===NOM_K)ponerUsuario();if(e.key===AV_K)pintarAv()});
+/* ===== foto de perfil: se elige de las que vienen (carpeta avatares/). Queda en el navegador, en gastlyos.miAvatar,
+   la misma llave para Plantillas. Se guarda también en cada tarea que editás (porAv) para mostrarla en «Última edición». */
+function pintarAv(){
+  const b=document.getElementById('s-av'),a=AVATARES.find(x=>x.id===miAvatar()),n=miNombre();
+  b.replaceChildren(a?h('img',{src:avSrc(a.id),alt:''}):(n.charAt(0).toUpperCase()||'?'));
+}
+function abrirFotos(primera){
+  const g=document.getElementById('f-grilla'),yo=miAvatar();
+  document.getElementById('f-tit').textContent=primera?'¡Hola, '+miNombre()+'! Elegí tu foto':'Elegí tu foto de perfil';
+  document.getElementById('f-no').textContent=primera?'Ahora no':'Cancelar';
+  g.replaceChildren(...AVATARES.map(a=>h('button',{type:'button',className:'f-op'+(a.id===yo?' on':''),'aria-pressed':String(a.id===yo),onclick:()=>{
+    try{localStorage.setItem(AV_K,JSON.stringify(a.id))}catch(e){}
+    pintarAv();cerrarFotos();avisar('Listo, ya tenés tu foto',null);
+  }},[h('img',{src:avSrc(a.id),alt:'',width:256,height:256}),h('span',{textContent:a.n})])));
+  document.getElementById('fotos').hidden=false;
+  (g.querySelector('.on')||g.querySelector('button')).focus({preventScroll:true});
+}
+function cerrarFotos(){try{localStorage.setItem(AV_VISTO,'1')}catch(e){}document.getElementById('fotos').hidden=true;document.getElementById('s-av').focus({preventScroll:true})}
+document.getElementById('f-no').addEventListener('click',cerrarFotos);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('fotos').hidden)cerrarFotos()});
+document.getElementById('s-av').addEventListener('click',()=>abrirFotos(false));
 /* menú contraíble: se acuerda igual que en Plantillas (misma preferencia) */
 const MINI_K='gastlyos.menuMini';
 const menuMini=()=>{try{const v=localStorage.getItem(MINI_K);return v===null?true:!!JSON.parse(v)}catch(e){return true}};
@@ -845,11 +898,13 @@ function listaReus(){
   lr.replaceChildren(...kids);
 }
 ponerMenu();ver('tablero');ponerUsuario();
+/* quien ya tenía nombre (por ejemplo, de Plantillas) ve la elección de foto una sola vez */
+{let visto=false;try{visto=!!localStorage.getItem(AV_VISTO)}catch(e){}if(miNombre()&&!miAvatar()&&!visto)abrirFotos(true)}
 traer();
 setInterval(()=>{if(document.visibilityState==='visible')traer()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')traer()});
 }
 </script>
-<div id="app-version" aria-label="Versión de la página">v1.04 · 15/12/26</div>
+<div id="app-version" aria-label="Versión de la página">v1.05 · 15/12/26</div>
 </body>
 </html>
