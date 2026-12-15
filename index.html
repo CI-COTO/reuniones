@@ -271,6 +271,71 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 textarea.auto{resize:none;overflow:hidden;field-sizing:content;min-height:3.2em}
 @media(max-width:760px){.res-t{grid-template-columns:60px minmax(0,1fr) 24px;gap:10px 12px;padding:12px}.res-t .chips,.res-t .prog{grid-column:2/-1}.res-t .dia{width:60px}.res-t .chev{grid-column:3;grid-row:1}.edit{padding:4px 12px 18px}}
 @media(max-width:760px){.cols{display:none}.pz{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.pz .f-p,.pz .f-n,.pz .f-f{grid-column:1/-1}.pz .x{grid-column:3;grid-row:2}}
+
+/* ===== celular: más aire. Menú abajo (como una app), tareas como tarjetas separadas y el editor en una columna */
+@media (max-width:820px){
+  .app{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .side,.app.plegado .side{flex-direction:row;align-items:center;justify-content:space-between;padding:12px 16px;gap:12px;align-self:stretch}
+  .s-cam{height:36px;display:inline-flex;align-items:center}
+  .s-cab{min-height:0}
+  .s-marca b{font-size:22px}
+  .s-yo,.app.plegado .s-yo{margin:0;padding:0;background:transparent;gap:10px;flex:none}
+  .s-yo>span:nth-child(2),.app.plegado .s-yo>span:nth-child(2){display:none}
+  .s-av{width:36px;height:36px;font-size:16px}
+  .side .s-menu{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--rojo);flex-direction:row;flex-wrap:nowrap;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.14)}
+  .s-nav,.app.plegado .s-nav{min-height:58px;font-size:11px;gap:4px;padding:4px 2px}
+  .s-nav .cnt,.app.plegado .s-nav .cnt{display:none}
+  .s-ext,.s-ext+.s-ext{border-left:0}
+  #app-version{bottom:calc(80px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  header .wrap{padding-top:24px;padding-bottom:18px;gap:10px 12px;align-items:center}
+  header h1{font-size:32px;width:100%}
+  .dia-reu{order:2;width:auto;flex:1;margin-left:-10px}
+  .meta{order:3}
+  .fecha{font-size:24px}
+  .bajar{min-height:40px;padding:0 14px;font-size:14px}
+  nav .wrap{padding-top:10px;padding-bottom:10px}
+  .chip{min-height:40px;padding:0 14px;font-size:14px}
+  main{padding-bottom:40px}
+  .grupo{margin-top:32px}
+  #curso{margin-top:12px}
+  .gtit{margin-bottom:14px}
+  .gtit h2{font-size:28px}
+  .lista{outline:0;display:grid;gap:12px}
+  .tarea{background:var(--bg);border:1px solid var(--line)}
+  .tarea.urg{border-left:5px solid var(--rojo)}
+  .tarea.trabada{border-left:5px solid var(--ink)}
+  .res-t{grid-template-columns:56px minmax(0,1fr) 24px;gap:12px 14px;padding:16px}
+  .res-t .dia{width:56px;min-height:56px}
+  .res-t .dia b{font-size:22px}
+  .rn{font-size:20px}
+  .ra{margin-top:4px}
+  .chips{gap:6px;margin-top:2px}
+  .chp{padding:4px 10px 4px 4px}
+  .edit{padding:6px 16px 22px;border-top:1px solid var(--line)}
+  .edit .top{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:14px}
+  .edit .nom{grid-column:1/-1;flex:none;font-size:24px;margin:0;padding:8px 10px;border:1px solid var(--line)}
+  .datos{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px;padding-bottom:20px}
+  .datos label{flex-direction:column;align-items:stretch;gap:6px;font-size:13px}
+  .datos input,.datos select,.datos .apr{width:100%;min-height:48px}
+  .pieza,.pieza.trab{background:var(--soft);border:0;padding:12px;margin-top:12px}
+  .pieza.trab{background:var(--alerta)}
+  .pz{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .pz .f-p{grid-column:1/-1;font-weight:600}
+  .pz input,.pz select{background:var(--bg);min-height:46px;font-size:15px;border:1px solid var(--line);padding:8px 10px}
+  .pz .f-f{grid-column:1;grid-row:3}
+  .pz .x{grid-column:2;grid-row:3;justify-self:end}
+  .mas{width:100%;margin-top:14px}
+  .com{margin-top:22px}
+  .nueva{width:100%;margin-top:16px}
+  .res{padding:20px 18px}
+  .copiar{width:100%}
+  .lr button{padding:14px 16px;grid-template-columns:56px minmax(0,1fr) auto;gap:14px}
+}
 </style>
 <main>
 <div class="wrap">
