@@ -67,7 +67,7 @@ header h1,.l-caja h1{font-family:Montserrat,Arial,sans-serif;font-weight:800;let
 .apps a:hover{background:#fff;color:var(--rojo)}
 .apps a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media (max-width:700px){.apps{margin-top:0;justify-content:flex-start}}
-#app-version{position:fixed;right:8px;bottom:6px;z-index:5;font:600 10px/1.2 Montserrat,system-ui,sans-serif;letter-spacing:.03em;color:#8a8494;opacity:.75;pointer-events:none;user-select:none}
+#app-version{position:fixed;left:8px;bottom:6px;z-index:25;font:600 10px/1.2 Montserrat,system-ui,sans-serif;letter-spacing:.03em;color:#fff;opacity:.85;pointer-events:none;user-select:none}
 @media print{#app-version{display:none}}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
@@ -319,7 +319,7 @@ textarea.auto{resize:none;overflow:hidden;field-sizing:content;min-height:3.2em}
   .s-nav,.app.plegado .s-nav{min-height:58px;font-size:11px;gap:4px;padding:4px 2px}
   .s-nav .cnt,.app.plegado .s-nav .cnt{display:none}
   .s-ext,.s-ext+.s-ext{border-left:0}
-  #app-version{bottom:calc(80px + env(safe-area-inset-bottom))}
+  #app-version{bottom:calc(76px + env(safe-area-inset-bottom));left:0;background:var(--rojo);padding:3px 7px;opacity:1}
   #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 }
 @media (max-width:760px){
@@ -858,10 +858,10 @@ function abrirFotos(primera){
   const g=document.getElementById('f-grilla'),yo=miAvatar();
   document.getElementById('f-tit').textContent=primera?'¡Hola, '+miNombre()+'! Elegí tu foto':'Elegí tu foto de perfil';
   document.getElementById('f-no').textContent=primera?'Ahora no':'Cancelar';
-  g.replaceChildren(...AVATARES.map(a=>h('button',{type:'button',className:'f-op'+(a.id===yo?' on':''),'aria-pressed':String(a.id===yo),onclick:()=>{
+  g.replaceChildren(...AVATARES.map(a=>h('button',{type:'button','aria-label':a.n,title:a.n,className:'f-op'+(a.id===yo?' on':''),'aria-pressed':String(a.id===yo),onclick:()=>{
     try{localStorage.setItem(AV_K,JSON.stringify(a.id))}catch(e){}
     pintarAv();cerrarFotos();avisar('Listo, ya tenés tu foto',null);
-  }},[h('img',{src:avSrc(a.id),alt:'',width:256,height:256}),h('span',{textContent:a.n})])));
+  }},[h('img',{src:avSrc(a.id),alt:'',width:256,height:256})])));
   document.getElementById('fotos').hidden=false;
   (g.querySelector('.on')||g.querySelector('button')).focus({preventScroll:true});
 }
@@ -905,6 +905,6 @@ setInterval(()=>{if(document.visibilityState==='visible')traer()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')traer()});
 }
 </script>
-<div id="app-version" aria-label="Versión de la página">v1.05 · 15/12/26</div>
+<div id="app-version" aria-label="Versión de la página">v1.05</div>
 </body>
 </html>
