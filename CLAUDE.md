@@ -6,7 +6,7 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - Idioma: español rioplatense (voseo) en la interfaz y en las respuestas. Trato amable y sofisticado.
 - Cambios chicos y precisos; probar en el navegador antes de dar algo por terminado.
 - El repo es público (Pages): todo lo que se suba es visible. **No poner tareas reales en el archivo** (`SEMILLA` queda vacía): los datos viven en la nube.
-- **Versión visible**: abajo a la derecha (`#app-version`, al final de `index.html`). En cada cambio que se mergea, subir el número en 0.01 y poner la fecha (ej.: `v1.01 · 15/12/26`) y avisarle al usuario el número nuevo.
+- **Versión visible**: abajo a la izquierda, en blanco sobre el rojo del menú (en celular, una etiqueta roja arriba de la barra de abajo) (`#app-version`, al final de `index.html`). Solo el número, sin fecha (ej.: `v1.05`). En cada cambio que se mergea, subir el número en 0.01 y avisarle al usuario el número nuevo.
 
 ## Diseño (v1.01)
 - Sin esquinas redondeadas en ningún lado (regla global `border-radius:0!important`).
@@ -20,6 +20,12 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - Menú lateral rojo como el de Plantillas (contraíble, preferencia compartida `gastlyos.menuMini`): Tablero, Resumen, Reuniones (lista de todas) y enlaces a Plantillas y Carteleras; abajo, el usuario. Las secciones se cambian con `body[data-vista]`. En celular: barra de abajo fija con las secciones y una barra roja arriba con la marca y el usuario; las tareas son tarjetas separadas y el editor va en una columna (etiquetas arriba de cada campo, cada pieza en su bloque).
 - El encabezado es claro (el rojo lo lleva el menú). El h1 (y el de la pantalla de ingreso) va en Montserrat 800 apretada, como el de Plantillas; los títulos de sección siguen en Dosis.
 - Al abrir por primera vez en una compu (sin copia local) se va a la última reunión con tareas (`actualAuto`), no a una vacía de hoy.
+
+## Foto de perfil (v1.05)
+- Pantalla oscura tipo Netflix (`#fotos`) con 9 opciones: Coqui (el perro con chomba de COTO) y 8 ilustraciones. Las imágenes viven en `avatares/<id>.jpg` (256×256), sin nombres debajo (el nombre queda como texto al pasar el mouse); la lista está en `AVATARES` dentro de `index.html`.
+- Aparece una sola vez al entrar (después del nombre, o la primera visita de alguien que ya venía de Plantillas; marca `reunion.fotoVista`). Se cambia tocando la foto del menú.
+- Se guarda en `gastlyos.miAvatar` (mismo navegador y mismo origen que Plantillas, así que Plantillas podría leerla). Sin foto se ve la inicial.
+- Al editar una tarea se guarda `porAv` junto a `por`, y "Última edición" muestra la foto chiquita.
 
 ## Ícono
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: dos globos de diálogo blancos sobre el cuadrado rojo, de la misma familia que los íconos de Carteleras y Plantillas. Se enlazan en el `<head>`.
