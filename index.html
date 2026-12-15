@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="Tablero editable para la reunión semanal de Diseño y Contenidos. Las tareas se dividen en En curso y Lo que viene, cada una con fecha límite, quién aprueba y sus piezas con equipo, estado y fecha límite propia, y un bloque de comentarios y próximos pasos por tarea. Al final arma solo un resumen por equipo para copiar y pegar en Teams. Rojo y blanco, títulos redondeados.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@600;700&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--ink:#191919;--sub:#666666;--line:#d9dada;--soft:#f4f4f4;--alerta:#fdeceb;--rojo:#e63631;--osc:#b8201c}
 *,*::before,*::after{box-sizing:border-box;min-width:0;border-radius:0!important}
@@ -45,7 +45,10 @@ button,select,input,textarea{font:inherit;color:inherit}
 header{background:var(--rojo);color:#fff}
 header .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between;padding-top:40px;padding-bottom:26px}
 .dia-reu{width:100%;margin-left:-10px}
-header h1{font-size:clamp(38px,5vw,60px)}
+header h1{font-size:clamp(36px,5vw,56px)}
+/* h1 como el de Plantillas: Montserrat 800, apretada */
+header h1,.l-caja h1{font-family:Montserrat,Arial,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1}
+.l-caja h1{font-size:38px;letter-spacing:-.035em;line-height:1.1}
 .meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .fecha{font-family:Dosis,sans-serif;font-weight:700;font-size:30px;border-bottom:2px dashed rgba(255,255,255,.6)}
 .fecha-ed{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:2px 10px;border-radius:12px;cursor:pointer}

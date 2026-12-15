@@ -18,7 +18,7 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - Usuario = el mismo de Plantillas: las dos apps están en `ci-coto.github.io` (mismo origen), así que comparten `localStorage`. El nombre se lee y se guarda en `gastlyos.miNombre` (JSON, la llave de Plantillas). Sin nombre se muestra la pantalla «¿Cómo te llamás?»; «Cambiar» lo cambia también para Plantillas en esa compu. Sin contraseña.
 - Cada cambio en una tarea guarda `por` (nombre) y `porEl` (ISO) dentro del JSON; las nuevas, también `creadoPor`. Se muestra como «Última edición» al abrir la tarea. No cambia las reglas de Firestore (todo va dentro de `json`).
 - Menú lateral rojo como el de Plantillas (contraíble, preferencia compartida `gastlyos.menuMini`): Tablero, Resumen, Reuniones (lista de todas) y enlaces a Plantillas y Carteleras; abajo, el usuario. Las secciones se cambian con `body[data-vista]`. En celular: barra de abajo fija con las secciones y una barra roja arriba con la marca y el usuario; las tareas son tarjetas separadas y el editor va en una columna (etiquetas arriba de cada campo, cada pieza en su bloque).
-- El encabezado es claro (el rojo lo lleva el menú).
+- El encabezado es claro (el rojo lo lleva el menú). El h1 (y el de la pantalla de ingreso) va en Montserrat 800 apretada, como el de Plantillas; los títulos de sección siguen en Dosis.
 - Al abrir por primera vez en una compu (sin copia local) se va a la última reunión con tareas (`actualAuto`), no a una vacía de hoy.
 
 ## Ícono
