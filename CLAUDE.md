@@ -14,6 +14,13 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - Encabezado: título y Bajar .csv; la fecha de la reunión va en su propia línea debajo. Debajo, la barra de reuniones (cada reunión tiene sus propias tareas).
 - Cada tarea es una fila de una línea (fecha, nombre, quién aprueba, piezas con equipo y estado, cantidad de piezas) que se abre para editar (`abiertas`, solo en memoria). Franja roja a la izquierda si vence en 3 días o menos.
 
+## Usuario y menú (v1.03)
+- Usuario = el mismo de Plantillas: las dos apps están en `ci-coto.github.io` (mismo origen), así que comparten `localStorage`. El nombre se lee y se guarda en `gastlyos.miNombre` (JSON, la llave de Plantillas). Sin nombre se muestra la pantalla «¿Cómo te llamás?»; «Cambiar» lo cambia también para Plantillas en esa compu. Sin contraseña.
+- Cada cambio en una tarea guarda `por` (nombre) y `porEl` (ISO) dentro del JSON; las nuevas, también `creadoPor`. Se muestra como «Última edición» al abrir la tarea. No cambia las reglas de Firestore (todo va dentro de `json`).
+- Menú lateral rojo como el de Plantillas (contraíble, preferencia compartida `gastlyos.menuMini`): Tablero, Resumen, Reuniones (lista de todas) y enlaces a Plantillas y Carteleras; abajo, el usuario. Las secciones se cambian con `body[data-vista]`. En celular: barra de abajo fija con las secciones y una barra roja arriba con la marca y el usuario; las tareas son tarjetas separadas y el editor va en una columna (etiquetas arriba de cada campo, cada pieza en su bloque).
+- El encabezado es claro (el rojo lo lleva el menú).
+- Al abrir por primera vez en una compu (sin copia local) se va a la última reunión con tareas (`actualAuto`), no a una vacía de hoy.
+
 ## Datos
 - Firestore del proyecto `plantillasform` (el mismo de Plantillas), colección `reunion`, por REST con la API key pública.
 - Cada doc: `{ json: string (la tarea entera en JSON), u: string (fecha ISO de la última edición) }`.
@@ -32,7 +39,7 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 ## Apps hermanas (solo enlaces, no comparten datos ni usuario)
 - Carteleras: https://ci-coto.github.io/carteleras/ (repo CI-COTO/carteleras)
 - Plantillas: https://ci-coto.github.io/plantillas/ (repo CI-COTO/plantillas)
-- Acá están arriba a la derecha del encabezado rojo (`.apps`). Las otras dos tienen su enlace "Reuniones".
+- Acá están en el menú lateral. Las otras dos tienen su enlace "Reuniones".
 
 ## Cómo probar
 - `python3 -m http.server` en la carpeta y abrir `index.html`.
