@@ -16,7 +16,27 @@ button,select,input,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-vista="tablero">
+<section class="login" id="login" hidden>
+<div class="l-lado"><div class="l-marca"><i></i>Reuniones</div><div><h2 class="l-gr">Diseño &amp; Contenidos</h2><div class="l-chips"><span>En curso</span><span>Lo que viene</span><span>Resumen</span></div></div></div>
+<div class="l-form"><div class="l-caja"><h1 id="l-tit">¿Cómo te llamás?</h1>
+<p id="l-txt">Es el mismo nombre que usás en Plantillas: si ya entraste ahí desde esta compu, no hace falta escribirlo. Se ve en cada tarea que editás.</p>
+<label for="l-nom">Tu nombre</label><input class="l-in" id="l-nom" type="text" maxlength="40" autocomplete="name" autocapitalize="words" enterkeyhint="go">
+<div class="l-bots"><button type="button" class="l-no" id="l-no" hidden>Cancelar</button><button type="button" class="l-ok" id="l-ok">Entrar</button></div></div></div>
+</section>
+<div class="app" id="app" hidden>
+<aside class="side" aria-label="Menú">
+<div class="s-cab"><button type="button" class="s-ham" id="s-ham" aria-expanded="true" aria-label="Contraer el menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="s-marca"><b>Reuniones</b><small>Diseño &amp; Contenidos</small></div></div>
+<div class="s-menu" role="navigation" aria-label="Secciones">
+<button type="button" class="s-nav" data-vista="tablero" data-tip="Tablero"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16M4 20h10"/></svg><span class="lbl">Tablero</span><span class="cnt" id="cnt-tab"></span></button>
+<button type="button" class="s-nav" data-vista="resumen" data-tip="Resumen para Teams"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 8h8M8 12h5"/></svg><span class="lbl">Resumen</span></button>
+<button type="button" class="s-nav" data-vista="reuniones" data-tip="Todas las reuniones"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg><span class="lbl">Reuniones</span><span class="cnt" id="cnt-reu"></span></button>
+<a class="s-nav s-ext" href="https://ci-coto.github.io/plantillas/" data-tip="Ir a Plantillas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg><span class="lbl">Plantillas</span></a>
+<a class="s-nav s-ext" href="https://ci-coto.github.io/carteleras/" data-tip="Ir a Carteleras"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg><span class="lbl">Carteleras</span></a>
+</div>
+<div class="s-yo" id="s-yo" data-tip=""><span class="s-av" id="s-av" aria-hidden="true"></span><span><b id="s-nom"></b><small>Usuario de Plantillas</small></span><button type="button" class="s-cam" id="s-cam">Cambiar</button></div>
+</aside>
+<div class="cuerpo">
 
 <style>
 header{background:var(--rojo);color:#fff}
@@ -61,10 +81,104 @@ nav .wrap{align-items:center}
 .pop button.on{background:var(--rojo);color:#fff}
 .pop small{opacity:.7;font-size:13px}
 html{scroll-padding-top:80px}
+/* ===== encabezado claro: el rojo lo lleva el menú */
+header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:30px;padding-bottom:18px}
+.fecha{color:var(--rojo);border-bottom-color:rgba(230,54,49,.45)}
+.fecha-ed:hover,.fecha-ed:focus-within{background:var(--soft)}
+.bajar{border-color:var(--rojo);color:var(--rojo)}
+.bajar:hover{background:var(--rojo);color:#fff}
+/* ===== menú lateral (como el de Plantillas) */
+.app{display:flex;min-height:100vh}
+.app[hidden]{display:none}
+.cuerpo{flex:1 1 auto;min-width:0}
+.side{width:270px;flex-shrink:0;background:var(--rojo);color:#fff;padding:22px 15px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;align-self:flex-start;height:100vh;height:100dvh;overflow-x:hidden;overflow-y:auto;transition:width .18s ease;z-index:7}
+.s-cab{display:flex;align-items:center;gap:12px;min-height:46px}
+.s-ham{flex-shrink:0;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);color:#fff;border:0;cursor:pointer;padding:0}
+.s-ham:hover{background:rgba(255,255,255,.26)}
+.s-marca{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+.s-marca b{font-family:Dosis,sans-serif;font-size:24px;line-height:1}
+.s-marca small{font-size:12px;opacity:.92}
+.side .s-menu{display:flex;flex-direction:column;gap:6px}
+.s-nav{font:inherit;font-size:15px;font-weight:600;color:#fff;background:transparent;border:0;padding:0 12px;min-height:52px;display:flex;align-items:center;gap:12px;cursor:pointer;text-decoration:none;text-align:left;white-space:nowrap;position:relative}
+.s-nav svg{flex-shrink:0}
+.s-nav:hover{background:rgba(255,255,255,.14)}
+.s-nav[aria-current="page"]{background:#fff;color:var(--rojo);font-weight:700}
+.s-nav .lbl{flex:1 1 auto}
+.s-nav .cnt{font-size:12px;font-weight:800;background:rgba(255,255,255,.25);padding:2px 10px}
+.s-nav[aria-current="page"] .cnt{background:var(--alerta)}
+.s-ext{margin-top:14px;border-top:1px solid rgba(255,255,255,.28)}
+.s-ext+.s-ext{margin-top:0;border-top:0}
+.s-nav:focus-visible,.s-ham:focus-visible,.s-cam:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.s-yo{margin-top:auto;background:rgba(255,255,255,.15);padding:8px;display:flex;align-items:center;gap:12px;position:relative}
+.s-av{width:40px;height:40px;background:#fff;color:var(--rojo);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.s-yo>span:nth-child(2){flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.s-yo b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-yo small{font-size:11px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-cam{font:inherit;font-size:12px;font-weight:700;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.6);padding:0 12px;min-height:36px;cursor:pointer}
+.app.plegado .side{width:76px;overflow:visible}
+.app.plegado .s-marca,.app.plegado .s-nav .lbl,.app.plegado .s-nav .cnt,.app.plegado .s-yo>span:nth-child(2),.app.plegado .s-cam{display:none}
+.app.plegado .s-nav{padding:0;justify-content:center}
+.app.plegado .s-yo{padding:8px 0;justify-content:center;background:transparent}
+.app.plegado .s-nav:hover::after,.app.plegado .s-nav:focus-visible::after,.app.plegado .s-yo:hover::after{content:attr(data-tip);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:6px 10px;white-space:nowrap;z-index:20;pointer-events:none}
+/* vistas del menú */
+body[data-vista="tablero"] #resumen,body[data-vista="tablero"] #lista-reus{display:none}
+body[data-vista="resumen"] #curso,body[data-vista="resumen"] #viene,body[data-vista="resumen"] #lista-reus{display:none}
+body[data-vista="reuniones"] #curso,body[data-vista="reuniones"] #viene,body[data-vista="reuniones"] #resumen{display:none}
+body[data-vista="resumen"] #resumen,body[data-vista="reuniones"] #lista-reus{margin-top:8px}
+.lr{display:block;outline:1px solid var(--line);outline-offset:-1px;background:var(--bg)}
+.lr .mes{font-family:Dosis,sans-serif;font-weight:700;font-size:15px;color:var(--rojo);text-transform:uppercase;letter-spacing:.05em;padding:14px 18px 6px;border-top:1px solid var(--line)}
+.lr .mes:first-child{border-top:0}
+.lr button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 18px;border-top:1px solid var(--line);cursor:pointer}
+.lr button:hover{background:#fbfbfb}
+.lr button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.lr button.on{border-left:5px solid var(--rojo);padding-left:13px}
+.lr .d{background:var(--rojo);color:#fff;text-align:center;padding:6px 0;line-height:1}
+.lr .d b{font-family:Dosis,sans-serif;font-size:24px;display:block}.lr .d span{font-size:11px;font-weight:600}
+.lr .t{font-family:Dosis,sans-serif;font-weight:700;font-size:21px;line-height:1.1}
+.lr .s{font-size:13px;color:var(--sub)}
+.lr .n{font-size:13px;font-weight:600;color:var(--sub);white-space:nowrap}
+.copiar{border-radius:0}
+.quien{margin:10px 0 0;font-size:12px;color:var(--sub)}
+/* ===== ingreso con nombre (igual que Plantillas) */
+.login{display:flex;min-height:100vh}
+.login[hidden]{display:none}
+.l-lado{flex:1 1 50%;background:var(--rojo);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.l-marca{font-family:Dosis,sans-serif;font-size:24px;font-weight:700;display:flex;align-items:center;gap:10px}
+.l-marca i{width:14px;height:14px;background:#fff;display:inline-block}
+.l-gr{margin:0 0 18px;font-size:clamp(36px,4.6vw,60px);max-width:560px}
+.l-chips{display:flex;gap:10px;flex-wrap:wrap}
+.l-chips span{font-size:13px;font-weight:700;background:rgba(255,255,255,.2);padding:6px 14px}
+.l-form{flex:1 1 50%;display:flex;align-items:center;justify-content:center;padding:40px;background:var(--soft)}
+.l-caja{width:100%;max-width:420px;display:flex;flex-direction:column;gap:16px}
+.l-caja h1{font-size:44px}
+.l-caja p{margin:0;font-size:15px;line-height:1.55;color:var(--sub)}
+.l-caja label{font-size:13px;font-weight:700;margin-top:6px}
+.l-in{font-size:20px;padding:16px 18px;border:2px solid var(--rojo);background:#fff}
+.l-in:focus{outline:3px solid var(--ink);outline-offset:2px}
+.l-bots{display:flex;gap:8px}
+.l-ok{flex:1;border:0;background:var(--rojo);color:#fff;font-weight:700;font-size:17px;min-height:56px;cursor:pointer}
+.l-ok:hover{background:var(--osc)}
+.l-no{border:2px solid var(--line);background:#fff;font-weight:600;padding:0 18px;cursor:pointer}
+.l-no[hidden]{display:none}
+@media (max-width:820px){
+  .app{flex-direction:column}
+  .side,.app.plegado .side{width:auto;height:auto;position:static;padding:14px 14px 10px;gap:10px;overflow:visible}
+  .s-ham{display:none}
+  .app.plegado .s-marca{display:flex}
+  .side .s-menu{flex-direction:row;flex-wrap:wrap}
+  .s-nav,.app.plegado .s-nav{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:6px;font-size:12px;text-align:center}
+  .app.plegado .s-nav .lbl,.app.plegado .s-nav .cnt{display:inline}
+  .s-nav .cnt{padding:0 8px}
+  .s-ext,.s-ext+.s-ext{margin-top:0;border-top:0;border-left:1px solid rgba(255,255,255,.28)}
+  .app.plegado .s-nav::after,.app.plegado .s-yo::after{display:none}
+  .s-yo,.app.plegado .s-yo{margin-top:0;padding:8px 12px;background:rgba(255,255,255,.15);justify-content:flex-start}
+  .app.plegado .s-yo>span:nth-child(2),.app.plegado .s-cam{display:flex}
+  .login{flex-direction:column}.l-lado{padding:28px;flex:0 0 auto}
+}
 </style>
 <header>
 <div class="wrap">
-<div class="apps" aria-label="Otras apps"><a href="https://ci-coto.github.io/carteleras/">Ir a Carteleras</a><a href="https://ci-coto.github.io/plantillas/">Ir a Plantillas</a></div>
 <h1>Reunión Diseño &amp; Contenidos</h1>
 <div class="meta">
 <button class="bajar" id="bajar" type="button">Bajar .csv</button>
@@ -73,8 +187,7 @@ html{scroll-padding-top:80px}
 </div>
 </header>
 <nav aria-label="Reuniones y secciones"><div class="wrap">
-<div class="reus" id="reus"></div><span class="sp"></span>
-<a href="#curso">En curso</a><a href="#viene">Lo que viene</a><a href="#resumen">Resumen</a>
+<div class="reus" id="reus"></div>
 </div><div class="pop" id="pop" hidden></div></nav>
 
 <style>
@@ -174,10 +287,13 @@ textarea.auto{resize:none;overflow:hidden;field-sizing:content;min-height:3.2em}
 <section class="grupo" id="resumen">
 <div class="gtit"><h2>Resumen</h2><i></i></div>
 <div class="res"><pre id="txt"></pre></div>
-
+<button class="copiar" type="button" id="copiar">Copiar resumen</button>
 </section>
+<section class="grupo" id="lista-reus"><div class="gtit"><h2>Reuniones</h2><i></i></div><div class="lr" id="lr"></div></section>
 </div>
 </main>
+</div>
+</div>
 
 <style>
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#191919;color:#fff;border-radius:9999px;padding:8px 8px 8px 22px;display:flex;align-items:center;gap:14px;font-size:16px;z-index:9}
@@ -213,6 +329,8 @@ const CACHE='reunion.tareas',SUBIDO='reunion.subido';
 const SEMILLA=[];
 function guardarLocal(){try{localStorage.setItem(CACHE,JSON.stringify([...tareas]))}catch(e){}}
 const sinNube='Guardado en esta compu. No se pudo subir a la nube.';
+const NOM_K='gastlyos.miNombre';
+const miNombre=()=>{try{const v=JSON.parse(localStorage.getItem(NOM_K)||'""');return typeof v==='string'?v.trim():''}catch(e){return ''}};
 const nid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,8));
 const fecha=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);return y>1999?new Date(y,m-1,d):null};
 const dm=dt=>dt.getDate()+'/'+(dt.getMonth()+1);
@@ -250,7 +368,9 @@ function info(d){
 
 /* guardar: escribe al rato; repintar: solo cuando hace falta y sin pisar lo que se está escribiendo */
 function cambiar(id,fn,modo){
-  const d=structuredClone(tareas.get(id));fn(d);d.etapa=etapa(d);tareas.set(id,d);
+  const d=structuredClone(tareas.get(id));fn(d);d.etapa=etapa(d);
+  const yo=miNombre();if(yo){d.por=yo;d.porEl=new Date().toISOString()}
+  tareas.set(id,d);
   clearTimeout(timers.get(id));
   timers.set(id,setTimeout(()=>escribir(id),modo==='ya'?0:700));
   if(modo==='ya')pintar(id,true);
@@ -327,7 +447,8 @@ function card(id){
       cambiar(id,x=>{(x.piezas=x.piezas||[]).push(piezaVacia())},'ya');
       cards.get(id)?.querySelector('.pieza:last-child .f-p')?.focus();
     }}),
-    h('label',{className:'com'},['Comentarios y próximos pasos',h('textarea',{className:'auto',rows:1,value:d.comentarios||'',oninput:e=>{crecer(e.target);const v=e.target.value;cambiar(id,x=>{x.comentarios=v})}})])
+    h('label',{className:'com'},['Comentarios y próximos pasos',h('textarea',{className:'auto',rows:1,value:d.comentarios||'',oninput:e=>{crecer(e.target);const v=e.target.value;cambiar(id,x=>{x.comentarios=v})}})]),
+    d.por?h('p',{className:'quien',textContent:'Última edición: '+d.por+(fecha((d.porEl||'').slice(0,10))?' · '+cuando(d.porEl):'')}):null
   ])]);
   el.dataset.id=id;el.dataset.v=JSON.stringify(d);
   requestAnimationFrame(()=>el.querySelectorAll('textarea.auto').forEach(crecer));
@@ -403,7 +524,8 @@ function armar(){
   if(listas.length)L.push('','Listo',...listas);
   if(viene.length)L.push('','Lo que viene',...viene.map(d=>nom(d)+', '+lim(d)+'.'));
   document.getElementById('txt').textContent=L.join('\n');
-  navReu();
+  navReu();listaReus();
+  const nt=todas.length;document.getElementById('cnt-tab').textContent=nt||'';
 }
 
 /* reuniones: las tres últimas a la vista, el resto en Anteriores */
@@ -442,8 +564,9 @@ document.addEventListener('click',e=>{if(!pop.contains(e.target))cerrarPop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){cerrarPop();document.getElementById('anteriores')?.focus()}});
 document.querySelector('nav .wrap').addEventListener('scroll',cerrarPop);
 
+let actualAuto=false;
 function elegir(f){
-  actual=f;fIn.value=f;ponerFecha(fecha(f));
+  actual=f;actualAuto=false;fIn.value=f;ponerFecha(fecha(f));
   for(const c of cards.values())c.remove();cards.clear();sucio.clear();
   for(const id of tareas.keys())if(reu(tareas.get(id))===actual)pintar(id,true);
   vacios();armar();navReu(true);
@@ -504,7 +627,7 @@ document.getElementById('undo').addEventListener('click',()=>{
 
 for(const b of document.querySelectorAll('[data-nueva]'))b.addEventListener('click',()=>{
   const id=nid();
-  tareas.set(id,{nombre:'',limite:'',aprueba:'',reunion:actual,etapa:b.dataset.nueva,creado:Date.now(),piezas:[piezaVacia()]});
+  tareas.set(id,{nombre:'',limite:'',aprueba:'',reunion:actual,etapa:b.dataset.nueva,creado:Date.now(),piezas:[piezaVacia()],...(miNombre()?{creadoPor:miNombre(),por:miNombre(),porEl:new Date().toISOString()}:{})});
   pending.add(id);abiertas.add(id);pintar(id,true);armar();
   const c=cards.get(id);c.querySelector('.edit .nom').focus({preventScroll:true});c.scrollIntoView({behavior:'smooth',block:'center'});
   escribir(id);
@@ -529,6 +652,8 @@ function aplicar(snap){
   }
   for(const f of [...extras])if([...tareas.values()].some(d=>reu(d)===f))extras.delete(f);
   if(!reuniones().includes(actual))return elegir(reuniones()[0]);
+  /* al abrir por primera vez en una compu todavía no hay nada guardado: cuando llegan las tareas, se va a la última reunión que tiene */
+  if(actualAuto&&!extras.has(actual)&&![...tareas.values()].some(d=>reu(d)===actual)){actual=null;return elegir(reuniones()[0])}
   vacios();armar();
 }
 
@@ -562,7 +687,7 @@ document.getElementById('bajar').addEventListener('click',()=>{
 /* lo guardado en esta compu aparece enseguida; después se trae lo de la nube */
 let guardadas=null;try{guardadas=localStorage.getItem(CACHE)}catch(e){}
 try{for(const [id,d] of (guardadas?JSON.parse(guardadas):SEMILLA))if(d&&typeof d==='object')tareas.set(id,d)}catch(e){}
-elegir(reuniones()[0]);
+elegir(reuniones()[0]);actualAuto=true;
 let trayendo=false;
 async function traer(){
   if(trayendo)return;trayendo=true;
@@ -593,11 +718,67 @@ async function traer(){
     if(estado.textContent==='Cargando…')estado.textContent='';
   }finally{trayendo=false}
 }
+/* ===== usuario: el mismo de Plantillas. Las dos páginas están en ci-coto.github.io, así que comparten el navegador:
+   el nombre vive en la llave gastlyos.miNombre (la que usa Plantillas). Sin contraseña, como allá. */
+function cuando(iso){const t=new Date(iso);if(isNaN(t))return '';return dm(t)+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')}
+function ponerUsuario(){
+  const n=miNombre(),lg=document.getElementById('login'),ap=document.getElementById('app');
+  lg.hidden=!!n;ap.hidden=!n;
+  if(!n){document.getElementById('l-no').hidden=true;document.getElementById('l-tit').textContent='¿Cómo te llamás?';setTimeout(()=>document.getElementById('l-nom').focus(),0);return}
+  document.getElementById('s-av').textContent=n.charAt(0).toUpperCase();
+  document.getElementById('s-nom').textContent=n;
+  document.getElementById('s-yo').dataset.tip=n+' · mismo usuario que Plantillas';
+}
+function entrar(){
+  const i=document.getElementById('l-nom'),n=i.value.trim().slice(0,40);
+  if(!n){i.focus();return}
+  try{localStorage.setItem(NOM_K,JSON.stringify(n))}catch(e){}
+  ponerUsuario();
+}
+document.getElementById('l-ok').addEventListener('click',entrar);
+document.getElementById('l-nom').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();entrar()}});
+document.getElementById('l-no').addEventListener('click',()=>{document.getElementById('login').hidden=true;document.getElementById('app').hidden=false});
+document.getElementById('s-cam').addEventListener('click',()=>{
+  document.getElementById('l-tit').textContent='Cambiar de usuario';
+  document.getElementById('l-txt').textContent='Es el mismo usuario de Plantillas: si lo cambiás acá, en esta compu también cambia allá.';
+  const i=document.getElementById('l-nom');i.value=miNombre();
+  document.getElementById('l-no').hidden=false;document.getElementById('app').hidden=true;document.getElementById('login').hidden=false;i.focus();i.select();
+});
+window.addEventListener('storage',e=>{if(e.key===NOM_K)ponerUsuario()});
+/* menú contraíble: se acuerda igual que en Plantillas (misma preferencia) */
+const MINI_K='gastlyos.menuMini';
+const menuMini=()=>{try{const v=localStorage.getItem(MINI_K);return v===null?true:!!JSON.parse(v)}catch(e){return true}};
+function ponerMenu(){const m=menuMini(),b=document.getElementById('s-ham');document.getElementById('app').classList.toggle('plegado',m);b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',m?'Abrir el menú':'Contraer el menú')}
+document.getElementById('s-ham').addEventListener('click',()=>{try{localStorage.setItem(MINI_K,JSON.stringify(!menuMini()))}catch(e){}ponerMenu()});
+/* secciones del menú */
+function ver(v){
+  document.body.dataset.vista=v;
+  for(const b of document.querySelectorAll('.s-nav[data-vista]'))if(b.dataset.vista===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  scrollTo(0,0);
+}
+for(const b of document.querySelectorAll('.s-nav[data-vista]'))b.addEventListener('click',()=>ver(b.dataset.vista));
+/* todas las reuniones, de la más nueva a la más vieja */
+function listaReus(){
+  const R=reuniones(),lr=document.getElementById('lr');if(!lr)return;
+  document.getElementById('cnt-reu').textContent=R.length;
+  document.querySelector('#lista-reus .gtit i').textContent=R.length+(R.length===1?' reunión':' reuniones');
+  const kids=[];let mes='';
+  for(const f of R){const dt=fecha(f),m=MESES[dt.getMonth()]+' '+dt.getFullYear();
+    if(m!==mes){mes=m;kids.push(h('div',{className:'mes',textContent:m}))}
+    const ts=[...tareas.values()].filter(d=>reu(d)===f),cur=ts.filter(d=>etapa(d)==='curso').length;
+    kids.push(h('button',{type:'button',className:f===actual?'on':'',onclick:()=>{elegir(f);ver('tablero')}},[
+      h('div',{className:'d'},[h('b',{textContent:dm(dt)}),h('span',{textContent:DIAS[dt.getDay()].slice(0,3)})]),
+      h('div',{},[h('div',{className:'t',textContent:'Reunión '+DIAS[dt.getDay()].toLowerCase()+' '+dm(dt)}),h('div',{className:'s',textContent:ts.length?cur+' en curso · '+(ts.length-cur)+' lo que viene':'Sin tareas todavía'})]),
+      h('span',{className:'n',textContent:f===actual?'Abierta':ts.length+(ts.length===1?' tarea':' tareas')})]));
+  }
+  lr.replaceChildren(...kids);
+}
+ponerMenu();ver('tablero');ponerUsuario();
 traer();
 setInterval(()=>{if(document.visibilityState==='visible')traer()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')traer()});
 }
 </script>
-<div id="app-version" aria-label="Versión de la página">v1.02 · 14/12/26</div>
+<div id="app-version" aria-label="Versión de la página">v1.03 · 15/12/26</div>
 </body>
 </html>
