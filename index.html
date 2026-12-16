@@ -18,6 +18,17 @@ button,select,input,textarea{font:inherit;color:inherit}
 .wrap{max-width:1400px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="/plataforma.css">
+<style>
+/* menú común de la plataforma (plataforma.js): el menú propio queda escondido y se espeja */
+html.pf-on .side{display:none}
+html.pf-on .app{padding-bottom:0}
+/* con el menú ancho el botón baja de línea: que quede a la derecha de la fecha */
+html.pf-on header h1{width:100%}
+html.pf-on header .meta{order:3}
+html.pf-on .dia-reu{order:2;width:auto;flex:1}
+@media (max-width:820px){html.pf-on #toast{bottom:calc(84px + env(safe-area-inset-bottom))}}
+</style>
 </head>
 <body data-vista="tablero">
 <section class="login" id="login" hidden>
@@ -401,6 +412,7 @@ textarea.auto{resize:none;overflow:hidden;field-sizing:content;min-height:3.2em}
 </style>
 <div id="toast" hidden><span id="toast-t"></span><button type="button" id="undo">Deshacer</button></div>
 
+<script src="/plataforma.js"></script>
 <script>
 {
 const EQUIPOS=['','Diseño','Contenidos'];
@@ -904,7 +916,13 @@ traer();
 setInterval(()=>{if(document.visibilityState==='visible')traer()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')traer()});
 }
+
+/* menú común de la plataforma: Inicio, Carteleras, Plantillas, Reuniones (con estas secciones debajo) */
+if(window.Plataforma)Plataforma.montar({app:'reu',
+  subs:{sel:'.side .s-nav[data-vista]',id:b=>b.dataset.vista,label:b=>b.querySelector('.lbl').textContent,n:b=>{const c=b.querySelector('.cnt');return c?c.textContent:''},activo:b=>b.getAttribute('aria-current')==='page'},
+  ocultarSi:()=>document.getElementById('app').hidden,
+  cambiarNombre:()=>document.getElementById('s-cam').click()});
 </script>
-<div id="app-version" aria-label="Versión de la página">v1.05</div>
+<div id="app-version" aria-label="Versión de la página">v1.06</div>
 </body>
 </html>
