@@ -26,7 +26,7 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 
 ## Foto de perfil (v1.05)
 - Pantalla oscura tipo Netflix (`#fotos`) con 9 opciones: Coqui (el perro con chomba de COTO) y 8 ilustraciones. Las imágenes viven en `avatares/<id>.jpg` (256×256), sin nombres debajo (el nombre queda como texto al pasar el mouse); la lista está en `AVATARES` dentro de `index.html`.
-- Aparece una sola vez al entrar (después del nombre, o la primera visita de alguien que ya venía de Plantillas; marca `reunion.fotoVista`). Se cambia tocando la foto del menú.
+- Solo se abre al tocar la foto del menú (desde v1.07 ya no aparece sola al entrar).
 - Se guarda en `gastlyos.miAvatar` (mismo navegador y mismo origen que Plantillas, así que Plantillas podría leerla). Sin foto se ve la inicial.
 - Al editar una tarea se guarda `porAv` junto a `por`, y "Última edición" muestra la foto chiquita.
 

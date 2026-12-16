@@ -848,7 +848,6 @@ function entrar(){
   if(!n){i.focus();return}
   try{localStorage.setItem(NOM_K,JSON.stringify(n))}catch(e){}
   ponerUsuario();
-  if(!miAvatar())abrirFotos(true);
 }
 document.getElementById('l-ok').addEventListener('click',entrar);
 document.getElementById('l-nom').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();entrar()}});
@@ -911,7 +910,6 @@ function listaReus(){
 }
 ponerMenu();ver('tablero');ponerUsuario();
 /* quien ya tenía nombre (por ejemplo, de Plantillas) ve la elección de foto una sola vez */
-{let visto=false;try{visto=!!localStorage.getItem(AV_VISTO)}catch(e){}if(miNombre()&&!miAvatar()&&!visto)abrirFotos(true)}
 traer();
 setInterval(()=>{if(document.visibilityState==='visible')traer()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')traer()});
@@ -923,6 +921,6 @@ if(window.Plataforma)Plataforma.montar({app:'reu',
   ocultarSi:()=>document.getElementById('app').hidden,
   cambiarNombre:()=>document.getElementById('s-cam').click()});
 </script>
-<div id="app-version" aria-label="Versión de la página">v1.06</div>
+<div id="app-version" aria-label="Versión de la página">v1.07</div>
 </body>
 </html>
