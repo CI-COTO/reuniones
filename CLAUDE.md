@@ -14,7 +14,10 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - Encabezado: título y Bajar .csv; la fecha de la reunión va en su propia línea debajo. Debajo, la barra de reuniones (cada reunión tiene sus propias tareas).
 - Cada tarea es una fila de una línea (fecha, nombre, quién aprueba, piezas con equipo y estado, cantidad de piezas) que se abre para editar (`abiertas`, solo en memoria). Franja roja a la izquierda si vence en 3 días o menos.
 
-## Usuario y menú (v1.03)
+## Menú común de la plataforma (v1.06)
+- **Menú común de la plataforma** (desde v1.06): la página carga `/plataforma.css` y `/plataforma.js`, que viven en el repo `CI-COTO/ci-coto.github.io` (https://ci-coto.github.io/, el Inicio). Arman el menú lateral rojo igual en las cuatro páginas: Inicio, Carteleras, Plantillas y Reuniones con contadores, campanita de avisos, nombre y foto (`gastlyos.miNombre`, `gastlyos.miAvatar`), y debajo de la app actual sus secciones. Las secciones se *espejan*: el menú propio (`aside.side`, con Tablero, Resumen y Reuniones) sigue en el HTML pero escondido (`html.pf-on .side`), y el menú común copia sus botones `.s-nav[data-vista]` (texto, `.cnt`, `aria-current`) y les hace click. "Cambiar" usa el ingreso propio de Reuniones (`#s-cam`). Mientras se ve la pantalla de ingreso (`#app` escondido) el menú no se muestra. Cualquier cambio del menú se hace en `ci-coto.github.io`, no acá.
+
+## Usuario y menú propio (v1.03, hoy escondido por el menú común)
 - Usuario = el mismo de Plantillas: las dos apps están en `ci-coto.github.io` (mismo origen), así que comparten `localStorage`. El nombre se lee y se guarda en `gastlyos.miNombre` (JSON, la llave de Plantillas). Sin nombre se muestra la pantalla «¿Cómo te llamás?»; «Cambiar» lo cambia también para Plantillas en esa compu. Sin contraseña.
 - Cada cambio en una tarea guarda `por` (nombre) y `porEl` (ISO) dentro del JSON; las nuevas, también `creadoPor`. Se muestra como «Última edición» al abrir la tarea. No cambia las reglas de Firestore (todo va dentro de `json`).
 - Menú lateral rojo como el de Plantillas (contraíble, preferencia compartida `gastlyos.menuMini`): Tablero, Resumen, Reuniones (lista de todas) y enlaces a Plantillas y Carteleras; abajo, el usuario. Las secciones se cambian con `body[data-vista]`. En celular: barra de abajo fija con las secciones y una barra roja arriba con la marca y el usuario; las tareas son tarjetas separadas y el editor va en una columna (etiquetas arriba de cada campo, cada pieza en su bloque).
@@ -45,7 +48,7 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
   ```
 - Copia local en `localStorage` (`reunion.tareas`); trae de la nube al abrir, cada 20 s y al volver a la pestaña.
 
-## Apps hermanas (solo enlaces, no comparten datos ni usuario)
+## Apps hermanas (comparten el menú común y el usuario, no los datos)
 - Carteleras: https://ci-coto.github.io/carteleras/ (repo CI-COTO/carteleras)
 - Plantillas: https://ci-coto.github.io/plantillas/ (repo CI-COTO/plantillas)
 - Acá están en el menú lateral. Las otras dos tienen su enlace "Reuniones".
