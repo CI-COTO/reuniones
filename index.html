@@ -390,12 +390,18 @@ textarea.auto{resize:none;overflow:hidden;field-sizing:content;min-height:3.2em}
 <style>
 .res{background:var(--bg);border-radius:24px;padding:24px clamp(16px,2.4vw,32px)}
 .res pre{margin:0;white-space:pre-wrap;font:16px/1.6 Montserrat,Arial,sans-serif;color:var(--ink)}
+.r-modo{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#gen{font-size:16px;line-height:1.6;max-width:860px}
+#gen p{margin:0 0 14px}#gen p:last-child{margin-bottom:0}
+#gen .g-in{font-size:18px;font-weight:600;line-height:1.5}
+#gen h3{font-family:Dosis,sans-serif;font-weight:700;font-size:22px;color:var(--rojo);margin:26px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
 .copiar{margin-top:18px;min-height:50px;padding:0 24px;border-radius:9999px;border:0;background:#191919;color:#fff;font-weight:600;font-size:17px;cursor:pointer}
 .copiar:hover{background:var(--rojo)}
 </style>
 <section class="grupo" id="resumen">
 <div class="gtit"><h2>Resumen</h2><i></i></div>
-<div class="res"><pre id="txt"></pre></div>
+<div class="r-modo" role="group" aria-label="Qué resumen ver"><button type="button" class="chip" data-m="general">Todas las reuniones</button><button type="button" class="chip" data-m="reunion">Solo esta reunión</button></div>
+<div class="res"><div id="gen"></div><pre id="txt" hidden></pre></div>
 <button class="copiar" type="button" id="copiar">Copiar resumen</button>
 </section>
 <section class="grupo" id="lista-reus"><div class="gtit"><h2>Reuniones</h2><i></i></div><div class="lr" id="lr"></div></section>
@@ -482,7 +488,9 @@ function info(d){
 
 /* guardar: escribe al rato; repintar: solo cuando hace falta y sin pisar lo que se está escribiendo */
 function cambiar(id,fn,modo){
-  const d=structuredClone(tareas.get(id));fn(d);d.etapa=etapa(d);
+  const antes=tareas.get(id),d=structuredClone(antes);
+  for(const p of d.piezas||[])if(!p.k)p.k=nid().slice(0,8);
+  const base=structuredClone(d);fn(d);d.etapa=etapa(d);anotar(base,d);
   const yo=miNombre();if(yo){d.por=yo;d.porEl=new Date().toISOString();const av=miAvatar();if(av)d.porAv=av;else delete d.porAv}
   tareas.set(id,d);
   clearTimeout(timers.get(id));
@@ -490,6 +498,24 @@ function cambiar(id,fn,modo){
   if(modo==='ya')pintar(id,true);
   else if(modo==='luego')sucio.add(id);
   armar();
+}
+
+/* historia: cada cambio de estado o de fecha límite queda anotado en la tarea (hist), con el día.
+   {t:día, k:pieza ('' = la tarea), c:'estado'|'limite', de, a}. Varios cambios del mismo día quedan en uno. Al pasar a otra reunión, la copia se lleva la historia. */
+function anotar(x,y){
+  const H=(y.hist||[]).slice(),t=iso(new Date());
+  const sumar=(k,c,de,a)=>{
+    if(de===a)return;
+    const i=H.findIndex(e=>e.t===t&&e.k===k&&e.c===c);
+    if(i<0)H.push({t,k,c,de,a});else if(H[i].de===a)H.splice(i,1);else H[i]={...H[i],a};
+  };
+  const l=v=>fecha(v)?v:'';
+  sumar('','limite',l(x.limite),l(y.limite));
+  for(const p of y.piezas||[]){
+    const q=(x.piezas||[]).find(z=>z.k===p.k);if(!q||!p.k)continue;
+    sumar(p.k,'estado',q.estado||'Por empezar',p.estado||'Por empezar');sumar(p.k,'limite',l(q.limite),l(p.limite));
+  }
+  if(H.length)y.hist=H;else delete y.hist;
 }
 
 function escribir(id){
@@ -638,9 +664,106 @@ function armar(){
   if(listas.length)L.push('','Listo',...listas);
   if(viene.length)L.push('','Lo que viene',...viene.map(d=>nom(d)+', '+lim(d)+'.'));
   document.getElementById('txt').textContent=L.join('\n');
+  pintarGeneral();
   navReu();listaReus();
   const nt=todas.length;document.getElementById('cnt-tab').textContent=nt||'';
 }
+
+/* ===== resumen general: la historia de cada tema a lo largo de las reuniones.
+   Un tema = la tarea y sus copias en reuniones siguientes (campo de; si alguien la volvió a escribir a mano, se une por el nombre). */
+const llano=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const juntar=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+(/^h?i(?![ea])/i.test(llano(a[a.length-1]))?' e ':' y ')+a[a.length-1];
+const corta=s=>dm(fecha(s));
+function temas(){
+  const T=[...tareas].filter(([,d])=>(d.nombre||'').trim()).sort((a,b)=>reu(a[1]).localeCompare(reu(b[1]))||(a[1].creado||0)-(b[1].creado||0));
+  const de=new Map(),lista=[];
+  for(const [id,d] of T){
+    let g=d.de&&de.get(d.de);
+    if(!g||reu(g[g.length-1])>=reu(d))g=lista.filter(x=>reu(x[x.length-1])<reu(d)&&llano(x[x.length-1].nombre)===llano(d.nombre)).pop();
+    if(g)g.push(d);else lista.push(g=[d]);
+    de.set(id,g);
+  }
+  return lista;
+}
+/* qué pasó con una pieza: última foto, fechas que tuvo y cuándo quedó lista */
+function historiaPieza(g,p){
+  const ult=g[g.length-1],H=ult.hist||[],lt=d=>fecha(d.limite)?d.limite:'';
+  const lims=[],poner=l=>{if(l&&lims[lims.length-1]!==l)lims.push(l)};
+  const propia=H.some(e=>e.k===p.k&&e.c==='limite'&&(e.de||e.a))||fecha(p.limite);
+  const ev=H.filter(e=>e.c==='limite'&&e.k===(propia?p.k:''));
+  if(ev.length)for(const e of ev){poner(e.de);poner(e.a)}
+  else for(const d of g){const q=(d.piezas||[]).find(z=>(z.k&&z.k===p.k)||llano(z.pieza)===llano(p.pieza));if(q)poner(propia?(fecha(q.limite)?q.limite:''):lt(d))}
+  const lim=fecha(p.limite)?p.limite:(propia?'':lt(ult))||'';
+  poner(lim);
+  const lista=p.estado==='Lista',fin=lista?H.filter(e=>e.k===p.k&&e.c==='estado'&&e.a==='Lista').pop():null;
+  return {nom:p.pieza.trim(),estado:p.estado||'Por empezar',lista,cuando:fin?fin.t:'',lim,antes:lims.filter(l=>l!==lim)};
+}
+const dias=(a,b)=>Math.round((fecha(b)-fecha(a))/864e5);
+const nDias=n=>n+(n===1?' día':' días');
+function contarPiezas(noms,x,H0){
+  const una=noms.length===1,v=(a,b)=>una?a:b,suj=v('La pieza ','Las piezas ')+juntar(noms);
+  const antes=x.antes.length?' (antes '+v('era','eran')+' para el '+juntar(x.antes.map(corta))+')':'';
+  if(x.lista){
+    if(!x.lim)return suj+' ya '+v('está lista','están listas')+(x.cuando?' desde el '+corta(x.cuando):'')+'.';
+    const tard=x.cuando?dias(x.lim,x.cuando):0;
+    return suj+' '+v('tenía','tenían')+' que estar para el '+corta(x.lim)+antes+' y '+(x.cuando?v('quedó lista','quedaron listas')+' el '+corta(x.cuando)+(tard>0?', '+nDias(tard)+' después':''):'ya '+v('está lista','están listas'))+'.';
+  }
+  const est=x.estado==='Trabada'?v('está trabada','están trabadas'):x.estado==='En proceso'?v('está','están')+' en proceso':x.estado==='En revisión'?v('está','están')+' en revisión':'todavía no se '+v('empezó','empezaron');
+  if(!x.lim)return suj+' '+est+' y no '+v('tiene','tienen')+' fecha límite.';
+  const at=dias(x.lim,H0);
+  if(at>0)return suj+' '+v('tenía','tenían')+' que estar para el '+corta(x.lim)+antes+' y al '+corta(H0)+' '+(x.estado==='Por empezar'?est:v('sigue ','siguen ')+est.replace(/^est(á|án) /,''))+' ('+nDias(at)+' de atraso).';
+  return suj+' '+v('tiene','tienen')+' que estar para '+(at===0?'hoy, '+corta(x.lim):'el '+corta(x.lim))+antes+' y '+est+'.';
+}
+function general(){
+  const H0=iso(hoy),R=reuniones().filter(f=>[...tareas.values()].some(d=>reu(d)===f)).reverse(),ultR=R[R.length-1];
+  const G={atr:[],trab:[],mar:[],sin:[],olv:[],cer:[]},prox=[];
+  for(const g of temas()){
+    const d=g[g.length-1],en=[...new Set(g.map(reu))],fr=[];
+    const ps=(d.piezas||[]).filter(p=>(p.pieza||'').trim()).map(p=>historiaPieza(g,p));
+    const lim=fecha(d.limite)?d.limite:'',cerrado=info(d).lista,pend=ps.filter(x=>!x.lista);
+    const atras=!cerrado&&(pend.some(x=>x.lim&&x.lim<H0)||(!ps.length&&lim&&lim<H0));
+    const olvido=!cerrado&&en[en.length-1]<ultR;
+    if(R.length>1)fr.push(en.length===1?'Se habló en la reunión del '+corta(en[0])+'.':'Se habló en las reuniones del '+juntar(en.map(corta))+'.');
+    /* las piezas con la misma historia se cuentan juntas */
+    const m=new Map();
+    for(const x of ps){const k=JSON.stringify([x.estado,x.cuando,x.lim,x.antes]);if(!m.has(k))m.set(k,{x,noms:[]});m.get(k).noms.push(x.nom)}
+    for(const {x,noms} of [...m.values()].sort((a,b)=>b.x.lista-a.x.lista||(a.x.lim||'9').localeCompare(b.x.lim||'9')))fr.push(contarPiezas(noms,x,H0));
+    if(!ps.length&&!cerrado)fr.push('Todavía no tiene piezas cargadas'+(!lim?' ni fecha límite.':lim<H0?', y la fecha límite era el '+corta(lim)+' ('+nDias(dias(lim,H0))+' de atraso).':'; la fecha límite es el '+corta(lim)+'.'));
+    if(cerrado){
+      const fin=ps.map(x=>x.cuando).sort().pop(),sig=R.find(f=>f>en[en.length-1]);
+      fr.push(sig&&ps.length&&ps.every(x=>x.cuando)&&fin<=sig?'Para la reunión del '+corta(sig)+' ya estaba cerrado.':'Tema cerrado.');
+    }else{
+      if(olvido)fr.push('Quedó pendiente y no se volvió a hablar en '+(R.filter(f=>f>en[en.length-1]).length===1?'la reunión del ':'las reuniones del ')+juntar(R.filter(f=>f>en[en.length-1]).map(corta))+'.');
+      else if(en.length>1&&pend.length)fr.push('Viene pendiente desde la reunión del '+corta(en[0])+'.');
+      if(d.aprueba)fr.push('Aprueba '+d.aprueba.trim()+'.');
+      const c=(d.comentarios||'').replace(/\s+/g,' ').trim();if(c)fr.push('Nota: '+c+(/[.!?…]$/.test(c)?'':'.'));
+      for(const x of pend)if(x.lim&&x.lim>=H0&&dias(H0,x.lim)<=7)prox.push({f:x.lim,t:x.nom,de:d.nombre.trim()});
+      if(!ps.length&&lim&&lim>=H0&&dias(H0,lim)<=7)prox.push({f:lim,t:d.nombre.trim(),de:''});
+    }
+    const clave=(pend.map(x=>x.lim).filter(Boolean).sort()[0]||lim||'9')+String(d.creado||0);
+    G[cerrado?'cer':olvido?'olv':ps.some(x=>x.estado==='Trabada')?'trab':atras?'atr':!lim&&pend.every(x=>!x.lim&&x.estado==='Por empezar')&&pend.length===ps.length?'sin':'mar'].push({nom:d.nombre.trim(),txt:fr.join(' '),clave,atras});
+  }
+  for(const k in G)G[k].sort((a,b)=>a.clave.localeCompare(b.clave));
+  const tot=Object.values(G).flat(),n=tot.length,atr=tot.filter(x=>x.atras).length;
+  if(!n)return {intro:'Todavía no hay temas cargados.',bloques:[]};
+  const pl=(c,a,b)=>c+' '+(c===1?a:b);
+  const partes=[G.cer.length?pl(G.cer.length,'ya está cerrado','ya están cerrados'):'',atr?pl(atr,'tiene algo atrasado','tienen algo atrasado'):'',G.trab.length?pl(G.trab.length,'está trabado','están trabados'):'',G.sin.length?pl(G.sin.length,'no arrancó ni tiene fecha','no arrancaron ni tienen fecha'):'',G.olv.length?pl(G.olv.length,'quedó pendiente y no se volvió a hablar','quedaron pendientes y no se volvieron a hablar'):''].filter(Boolean);
+  const intro=(R.length===1?'En la reunión del '+corta(R[0]):R.length<=4?'En las reuniones del '+juntar(R.map(corta)):'En las '+R.length+' reuniones entre el '+corta(R[0])+' y el '+corta(ultR))+' se '+(n===1?'habló de 1 tema':'habló de '+n+' temas')+'. Al '+corta(H0)+', '+(partes.length?juntar(partes):'está todo en marcha y sin atrasos')+'.';
+  const dd=new Map();for(const x of prox.sort((a,b)=>a.f.localeCompare(b.f))){const m=dd.get(x.f)||new Map();m.set(x.de||x.t,[...(m.get(x.de||x.t)||[]),x.de?x.t:'']);dd.set(x.f,m)}
+  return {intro,bloques:[
+    ['Atrasado',G.atr],['Trabado',G.trab],['Quedó pendiente y no se volvió a hablar',G.olv],['En marcha',G.mar],['Sin empezar y sin fecha',G.sin],['Cerrado',G.cer],
+    ['Próximos 7 días',[...dd].map(([f,t])=>({nom:DIAS[fecha(f).getDay()]+' '+corta(f),txt:[...t].map(([de,ps])=>de+(ps[0]?' ('+juntar(ps)+')':'')).join('; ')+'.'}))]
+  ].filter(b=>b[1].length)};
+}
+let modoRes='general',txtGeneral='';
+function pintarGeneral(){
+  const g=general(),tit='Resumen de las reuniones, Diseño & Contenidos';
+  txtGeneral=[tit,'',g.intro,...g.bloques.flatMap(([t,xs])=>['',t.toUpperCase(),...xs.map(x=>'• '+x.nom+': '+x.txt)])].join('\n');
+  document.getElementById('gen').replaceChildren(h('p',{className:'g-in',textContent:g.intro}),...g.bloques.flatMap(([t,xs])=>[h('h3',{textContent:t}),...xs.map(x=>h('p',{},[h('b',{textContent:x.nom+'. '}),x.txt]))]));
+  document.getElementById('gen').hidden=modoRes!=='general';document.getElementById('txt').hidden=modoRes==='general';
+  for(const b of document.querySelectorAll('.r-modo button')){b.classList.toggle('on',b.dataset.m===modoRes);b.setAttribute('aria-pressed',String(b.dataset.m===modoRes));if(b.dataset.m==='reunion')b.textContent='Solo la reunión '+(actual?corta(actual):'')}
+}
+for(const b of document.querySelectorAll('.r-modo button'))b.addEventListener('click',()=>{modoRes=b.dataset.m;pintarGeneral()});
 
 /* reuniones: las tres últimas a la vista, el resto en Anteriores */
 const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -655,7 +778,7 @@ function navReu(forzar){
   const R=reuniones(),key=actual+'|'+R.join(',');
   if(key===navKey&&!forzar)return;navKey=key;
   const top=R.slice(0,3);
-  const chip=(f,cls)=>h('button',{type:'button',className:'chip'+cls,textContent:'Reunión '+dm(fecha(f)),onclick:()=>elegir(f)});
+  const chip=(f,cls)=>h('button',{type:'button',className:'chip'+cls,textContent:'Reunión '+dm(fecha(f)),onclick:()=>{if(document.body.dataset.vista==='resumen')modoRes='reunion';elegir(f)}});
   const kids=top.map(f=>{const b=chip(f,f===actual?' on':'');if(f===actual)b.setAttribute('aria-current','true');return b});
   if(!top.includes(actual)){const b=chip(R[0],' temp');b.textContent='Reunión '+dm(fecha(actual))+'  ×';b.title='Volver a la última reunión';b.setAttribute('aria-current','true');kids.push(b)}
   if(R.length>3)kids.push(h('button',{type:'button',className:'chip',id:'anteriores',textContent:'Anteriores ▾','aria-haspopup':'true','aria-expanded':String(!pop.hidden),onclick:e=>{e.stopPropagation();pop.hidden?abrirPop(e.currentTarget):cerrarPop()}}));
@@ -705,7 +828,7 @@ function nueva(f){
 }
 
 document.getElementById('copiar')?.addEventListener('click',()=>{
-  const pre=document.getElementById('txt'),txt=pre.textContent;
+  const gen=modoRes==='general',pre=document.getElementById(gen?'gen':'txt'),txt=gen?txtGeneral:pre.textContent;
   const listo=()=>avisar('Resumen copiado',null);
   const manual=()=>{
     try{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);
@@ -921,6 +1044,6 @@ if(window.Plataforma)Plataforma.montar({app:'reu',
   ocultarSi:()=>document.getElementById('app').hidden,
   cambiarNombre:()=>document.getElementById('s-cam').click()});
 </script>
-<div id="app-version" aria-label="Versión de la página">v1.08</div>
+<div id="app-version" aria-label="Versión de la página">v1.09</div>
 </body>
 </html>
