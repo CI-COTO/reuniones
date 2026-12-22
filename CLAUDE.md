@@ -31,6 +31,12 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - Se guarda en `gastlyos.miAvatar` (mismo navegador y mismo origen que Plantillas, así que Plantillas podría leerla). Sin foto se ve la inicial.
 - Al editar una tarea se guarda `porAv` junto a `por`, y "Última edición" muestra la foto chiquita.
 
+## Resumen (v1.09)
+- Dos modos: **Todas las reuniones** (por defecto, `general()`) cuenta la historia de cada tema con frases y los agrupa en Atrasado, Trabado, Quedó pendiente y no se volvió a hablar, En marcha, Sin empezar y sin fecha, Cerrado y Próximos 7 días; **Solo esta reunión** es el listado de siempre para Teams (`armar()`). "Copiar resumen" copia el que se ve. Se escribe con reglas fijas, sin IA ni servicios externos.
+- Un tema = la tarea y sus copias en reuniones siguientes: `nueva()` copia las no terminadas con `de` = id de la anterior; si alguien la volvió a escribir a mano, se une por el nombre.
+- `hist` en cada tarea (`anotar()`): `{t: día, k: pieza ('' = la tarea), c: 'estado'|'limite', de, a}`. La copia se lleva la historia. Las piezas llevan un id `k` desde su primera edición. Lo cambiado antes de la v1.09 no tiene fecha: por eso dice "ya está lista" sin el día.
+- El contador de Reuniones del menú y del Inicio (`plataforma.js`) saltea las tareas que ya pasaron a una reunión siguiente.
+
 ## Ícono
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: dos globos de diálogo blancos sobre el cuadrado rojo, de la misma familia que los íconos de Carteleras y Plantillas. Se enlazan en el `<head>`.
 
