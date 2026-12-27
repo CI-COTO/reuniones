@@ -12,9 +12,9 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 ## Diseño (v1.01)
 - Desde la v2.0 vuelven las esquinas redondeadas (se sacó la regla global `border-radius:0!important`) y cada tarea es una tarjeta. Rojo `#E64535`.
 - Tus tareas (las que creaste, `creadoPor`, o si no tiene, `por`) llevan a la izquierda tu color del perfil (`--pf-yo`, clase `mia`). Al editar se guarda también `porCol` en el JSON (no cambia las reglas).
-- Comentarios: `textarea.auto` crece solo (`field-sizing:content` y, si el navegador no lo soporta, `crecer()` en JS).
+- Los `textarea.auto` crecen solos (`field-sizing:content` y, si el navegador no lo soporta, `crecer()` en JS).
 - Encabezado: título y Bajar .csv; la fecha de la reunión va en su propia línea debajo. Debajo, la barra de reuniones (cada reunión tiene sus propias tareas).
-- Cada tarea es una fila de una línea (fecha, nombre, quién aprueba, piezas con equipo y estado, cantidad de piezas) que se abre para editar (`abiertas`, solo en memoria). Franja roja a la izquierda si vence en 3 días o menos.
+- Cada tarea es una fila de una línea (fecha, nombre, quién aprueba, piezas con equipo y estado, cantidad de piezas, y debajo el último comentario) que se abre para editar (`abiertas`, solo en memoria). Franja roja a la izquierda si vence en 3 días o menos.
 
 ## Menú común de la plataforma (v1.06)
 - **Menú común de la plataforma** (desde v1.06): la página carga `/plataforma.css` y `/plataforma.js`, que viven en el repo `CI-COTO/ci-coto.github.io` (https://ci-coto.github.io/, el Inicio). Arman el menú lateral rojo igual en las cuatro páginas: Inicio, Carteleras, Plantillas y Reuniones con contadores, campanita de avisos, nombre y foto (`somoscoto.miNombre`, `somoscoto.miAvatar`), y debajo de la app actual sus secciones. Las secciones se *espejan*: el menú propio (`aside.side`, con Tablero, Resumen y Reuniones) sigue en el HTML pero escondido (`html.pf-on .side`), y el menú común copia sus botones `.s-nav[data-vista]` (texto, `.cnt`, `aria-current`) y les hace click. "Cambiar" usa el ingreso propio de Reuniones (`#s-cam`). Mientras se ve la pantalla de ingreso (`#app` escondido) el menú no se muestra. Cualquier cambio del menú se hace en `ci-coto.github.io`, no acá.
@@ -38,6 +38,17 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - `hist` en cada tarea (`anotar()`): `{t: día, k: pieza ('' = la tarea), c: 'estado'|'limite', de, a}`. La copia se lleva la historia. Las piezas llevan un id `k` desde su primera edición. Lo cambiado antes de la v1.09 no tiene fecha: por eso dice "ya está lista" sin el día.
 - El contador de Reuniones del menú y del Inicio (`plataforma.js`) saltea las tareas que ya pasaron a una reunión siguiente.
 
+## Tarea abierta: línea de tiempo (v2.02)
+- Piezas en tarjetas con el estado a mano; «Editar datos» (o tocar el nombre de una pieza) muestra todos los campos (`editando`). Próximos pasos para tildar. **Actividad** mezcla comentarios y cambios (Todo / Solo comentarios; más de 12 entradas se acortan). Clases `t3-*`.
+- Todo va dentro del `json` de siempre (sin regla nueva): `coms: [{i, n, av, col, t, x}]` (id, nombre, foto, color, ISO, texto), `pasos: [{i, t, q, f, ok}]` (texto, quién, fecha, hecho), y en `hist` se suman `n` (quién) y `h` (hora). El texto único de antes (`comentarios`) sigue ahí como «Notas anteriores», editable.
+- «N nuevos»: `reunion.vistos` en el navegador (fecha del último comentario visto por tarea; la llave vacía es desde cuándo se cuenta). Lo que se está escribiendo queda en `reunion.borrador`.
+- Resumen, Teams y .csv suman los pasos pendientes y los comentarios (`notas()`).
+
+## Guardado (v2.02): no pierde cambios
+- `cambiar()` → `ensuciar()` anota la tarea en `pend` y en `reunion.pend.<id>` (`{base, d, borrar, rev, env}`; `base` = cómo estaba en la nube al empezar a editar) → `subir()`: lee la tarea, combina con `fundir(base, mío, nube)` campo por campo y pieza por pieza, y escribe con `currentDocument.updateTime`: si otra persona escribió en el medio, la nube lo rechaza y se repite. **No volver a escribir la tarea entera sin pasar por `subir()`.**
+- Si los dos cambiaron el mismo dato queda lo propio y se pregunta (`choques`). Si falla, se reintenta solo (5 a 60 s, al volver la conexión y al volver a la pestaña) y se ve «Sin subir». Borrar también queda pendiente.
+- Una lectura empezada antes de la última edición se descarta (`toque`). Las piezas viejas sin `k` reciben `v0`, `v1`… (`norm`), igual en todas las compus.
+
 ## Ícono
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: dos globos de diálogo blancos sobre el cuadrado rojo, de la misma familia que los íconos de Carteleras y Plantillas. Se enlazan en el `<head>`.
 
@@ -54,7 +65,7 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
       && request.resource.data.u is string;
   }
   ```
-- Copia local en `localStorage` (`reunion.tareas`); trae de la nube al abrir, cada 20 s y al volver a la pestaña.
+- Copia local en `localStorage` (`reunion.tareas`); trae todo al abrir, cada 60 s y al volver a la pestaña; las tareas abiertas, de a una, cada 15 s (`refrescar`).
 
 ## Apps hermanas (comparten el menú común y el usuario, no los datos)
 - Carteleras: https://ci-coto.github.io/carteleras/ (repo CI-COTO/carteleras)
