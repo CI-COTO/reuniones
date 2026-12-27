@@ -640,7 +640,7 @@ html.pf-on .edit>.mas{justify-self:start;background:none;border:0;color:var(--ro
 </style>
 <div id="toast" hidden><span id="toast-t"></span><button type="button" id="undo">Deshacer</button></div>
 
-<script src="/plataforma.js"></script>
+<script src="/plataforma.js?v=2.01"></script>
 <script>
 {
 const EQUIPOS=['','Diseño','Contenidos'];
@@ -667,12 +667,12 @@ const CACHE='reunion.tareas',SUBIDO='reunion.subido';
 const SEMILLA=[];
 function guardarLocal(){try{localStorage.setItem(CACHE,JSON.stringify([...tareas]))}catch(e){}}
 const sinNube='Guardado en esta compu. No se pudo subir a la nube.';
-const NOM_K='gastlyos.miNombre';
-const AV_K='gastlyos.miAvatar',AV_VISTO='reunion.fotoVista';
+const NOM_K='somoscoto.miNombre';
+const AV_K='somoscoto.miAvatar',AV_VISTO='reunion.fotoVista';
 const AVATARES=[['coqui','Coqui'],['rulos','Rulos'],['flequillo','Flequillo'],['bigote-gris','Don Bigote'],['gorra','Gorra'],['anteojos','Anteojos'],['rodete','Rodete'],['traje','Traje'],['auriculares','Auriculares']].map(([id,n])=>({id,n}));
 const avSrc=id=>'avatares/'+id+'.jpg';
 const miAvatar=()=>{try{const v=JSON.parse(localStorage.getItem(AV_K)||'""');return AVATARES.some(a=>a.id===v)?v:''}catch(e){return ''}};
-const miColor=()=>{try{const v=JSON.parse(localStorage.getItem('gastlyos.miColor')||'""');return /^#[0-9a-f]{6}$/i.test(v)?v:''}catch(e){return ''}};
+const miColor=()=>{try{const v=JSON.parse(localStorage.getItem('somoscoto.miColor')||'""');return /^#[0-9a-f]{6}$/i.test(v)?v:''}catch(e){return ''}};
 const miNombre=()=>{try{const v=JSON.parse(localStorage.getItem(NOM_K)||'""');return typeof v==='string'?v.trim():''}catch(e){return ''}};
 const nid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,8));
 const fecha=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);return y>1999?new Date(y,m-1,d):null};
@@ -1195,7 +1195,7 @@ async function traer(){
   }finally{trayendo=false}
 }
 /* ===== usuario: el mismo de Plantillas. Las dos páginas están en ci-coto.github.io, así que comparten el navegador:
-   el nombre vive en la llave gastlyos.miNombre (la que usa Plantillas). Sin contraseña, como allá. */
+   el nombre vive en la llave somoscoto.miNombre (la que usa Plantillas). Sin contraseña, como allá. */
 function cuando(iso){const t=new Date(iso);if(isNaN(t))return '';return dm(t)+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')}
 function ponerUsuario(){
   const n=miNombre(),lg=document.getElementById('login'),ap=document.getElementById('app');
@@ -1225,7 +1225,7 @@ document.getElementById('s-cam').addEventListener('click',()=>{
 window.addEventListener('storage',e=>{if(e.key===NOM_K)ponerUsuario();if(e.key===AV_K)pintarAv()});
 document.addEventListener('pf:nombre',()=>{ponerUsuario();for(const id of tareas.keys())if(cards.has(id))pintar(id,true)});
 document.addEventListener('pf:perfil',pintarAv);
-/* ===== foto de perfil: se elige de las que vienen (carpeta avatares/). Queda en el navegador, en gastlyos.miAvatar,
+/* ===== foto de perfil: se elige de las que vienen (carpeta avatares/). Queda en el navegador, en somoscoto.miAvatar,
    la misma llave para Plantillas. Se guarda también en cada tarea que editás (porAv) para mostrarla en «Última edición». */
 function pintarAv(){
   const b=document.getElementById('s-av'),a=AVATARES.find(x=>x.id===miAvatar()),n=miNombre();
@@ -1247,7 +1247,7 @@ document.getElementById('f-no').addEventListener('click',cerrarFotos);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('fotos').hidden)cerrarFotos()});
 document.getElementById('s-av').addEventListener('click',()=>abrirFotos(false));
 /* menú contraíble: se acuerda igual que en Plantillas (misma preferencia) */
-const MINI_K='gastlyos.menuMini';
+const MINI_K='somoscoto.menuMini';
 const menuMini=()=>{try{const v=localStorage.getItem(MINI_K);return v===null?true:!!JSON.parse(v)}catch(e){return true}};
 function ponerMenu(){const m=menuMini(),b=document.getElementById('s-ham');document.getElementById('app').classList.toggle('plegado',m);b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',m?'Abrir el menú':'Contraer el menú')}
 document.getElementById('s-ham').addEventListener('click',()=>{try{localStorage.setItem(MINI_K,JSON.stringify(!menuMini()))}catch(e){}ponerMenu()});
@@ -1303,6 +1303,6 @@ if(window.Plataforma)Plataforma.montar({app:'reu',
 /* v2.0: desde Inicio, «+ Tarea» abre el tablero con una tarea nueva en En curso (/reuniones/#nueva) */
 if(location.hash==='#nueva'){history.replaceState(null,'',location.pathname+location.search);let n=0;const ir=()=>{const app=document.getElementById('app'),b=document.querySelector('[data-nueva=curso]');if(app&&!app.hidden&&b&&!document.querySelector('.v2-cargando')){b.click();return}if(++n<60)setTimeout(ir,400)};setTimeout(ir,800)}
 </script>
-<div id="app-version" aria-label="Versión de la página">v2.00</div>
+<div id="app-version" aria-label="Versión de la página">v2.01</div>
 </body>
 </html>
