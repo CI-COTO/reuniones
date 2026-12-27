@@ -10,8 +10,8 @@
 <meta name="claude:search" content="Tablero editable para la reunión semanal de Diseño y Contenidos. Las tareas se dividen en En curso y Lo que viene, cada una con fecha límite, quién aprueba y sus piezas con equipo, estado y fecha límite propia, y un bloque de comentarios y próximos pasos por tarea. Al final arma solo un resumen por equipo para copiar y pegar en Teams. Rojo y blanco, títulos redondeados.">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
 <style>
-:root{color-scheme:light;--bg:#ffffff;--ink:#191919;--sub:#666666;--line:#d9dada;--soft:#f4f4f4;--alerta:#fdeceb;--rojo:#e63631;--osc:#b8201c}
-*,*::before,*::after{box-sizing:border-box;min-width:0;border-radius:0!important}
+:root{color-scheme:light;--bg:#ffffff;--ink:#191919;--sub:#666666;--line:#d9dada;--soft:#f4f4f4;--alerta:#fdeceb;--rojo:#e64535;--osc:#c4301f}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--soft);color:var(--ink);font:17px/1.5 Montserrat,Arial,sans-serif;overflow-x:clip}
 h1,h2{font-family:Dosis,'Arial Rounded MT Bold',sans-serif;font-weight:700;line-height:1.05;margin:0}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -286,7 +286,14 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .pz input.venc{color:var(--osc);font-weight:600}
 .tarea{padding:0;box-shadow:none;border-bottom:1px solid var(--line);border-left:5px solid transparent}
 .tarea.urg{border-left-color:var(--rojo)}
+/* v2.0: tus tareas llevan tu color (el del perfil) */
+.tarea.mia:not(.urg):not(.trabada){border-left-color:var(--pf-yo,#e64535)}
 .tarea.trabada{box-shadow:none;border-left-color:var(--ink)}
+/* v2.0: cada tarea es una tarjeta redondeada */
+.tarea{border:1px solid #ececec;border-left:5px solid transparent;border-radius:16px;margin:0 0 8px;overflow:hidden}
+.tarea.urg{border-left-color:var(--rojo)}
+.tarea.trabada{border-left-color:var(--ink)}
+.tarea.mia:not(.urg):not(.trabada){border-left-color:var(--pf-yo,#e64535)}
 .res-t{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,2fr) 90px 24px;gap:16px;align-items:center;padding:14px 18px;cursor:pointer}
 .res-t:hover,.tarea.ab .res-t{background:#fbfbfb}
 .res-t:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
@@ -352,6 +359,7 @@ textarea.auto{resize:none;overflow:hidden;field-sizing:content;min-height:3.2em}
   .lista{outline:0;display:grid;gap:12px}
   .tarea{background:var(--bg);border:1px solid var(--line)}
   .tarea.urg{border-left:5px solid var(--rojo)}
+  .tarea.mia:not(.urg):not(.trabada){border-left:5px solid var(--pf-yo,#e64535)}
   .tarea.trabada{border-left:5px solid var(--ink)}
   .res-t{grid-template-columns:56px minmax(0,1fr) 24px;gap:12px 14px;padding:16px}
   .res-t .dia{width:56px;min-height:56px}
@@ -450,6 +458,7 @@ const AV_K='gastlyos.miAvatar',AV_VISTO='reunion.fotoVista';
 const AVATARES=[['coqui','Coqui'],['rulos','Rulos'],['flequillo','Flequillo'],['bigote-gris','Don Bigote'],['gorra','Gorra'],['anteojos','Anteojos'],['rodete','Rodete'],['traje','Traje'],['auriculares','Auriculares']].map(([id,n])=>({id,n}));
 const avSrc=id=>'avatares/'+id+'.jpg';
 const miAvatar=()=>{try{const v=JSON.parse(localStorage.getItem(AV_K)||'""');return AVATARES.some(a=>a.id===v)?v:''}catch(e){return ''}};
+const miColor=()=>{try{const v=JSON.parse(localStorage.getItem('gastlyos.miColor')||'""');return /^#[0-9a-f]{6}$/i.test(v)?v:''}catch(e){return ''}};
 const miNombre=()=>{try{const v=JSON.parse(localStorage.getItem(NOM_K)||'""');return typeof v==='string'?v.trim():''}catch(e){return ''}};
 const nid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,8));
 const fecha=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);return y>1999?new Date(y,m-1,d):null};
@@ -491,7 +500,7 @@ function cambiar(id,fn,modo){
   const antes=tareas.get(id),d=structuredClone(antes);
   for(const p of d.piezas||[])if(!p.k)p.k=nid().slice(0,8);
   const base=structuredClone(d);fn(d);d.etapa=etapa(d);anotar(base,d);
-  const yo=miNombre();if(yo){d.por=yo;d.porEl=new Date().toISOString();const av=miAvatar();if(av)d.porAv=av;else delete d.porAv}
+  const yo=miNombre();if(yo){d.por=yo;d.porEl=new Date().toISOString();const av=miAvatar();if(av)d.porAv=av;else delete d.porAv;const col=miColor();if(col)d.porCol=col;else delete d.porCol}
   tareas.set(id,d);
   clearTimeout(timers.get(id));
   timers.set(id,setTimeout(()=>escribir(id),modo==='ya'?0:700));
@@ -569,7 +578,8 @@ function resumenFila(id,d,r){
 }
 function card(id){
   const d=tareas.get(id),r=info(d),fila=resumenFila(id,d,r);
-  const el=h('article',{className:'tarea'+(r.trab?' trabada':'')+(fila.urg?' urg':'')+(abiertas.has(id)?' ab':'')},[fila.b,h('div',{className:'edit'},[
+  const yo=miNombre().toLowerCase(),mia=!!yo&&String(d.creadoPor||d.por||'').trim().toLowerCase()===yo;
+  const el=h('article',{className:'tarea'+(r.trab?' trabada':'')+(fila.urg?' urg':'')+(mia?' mia':'')+(abiertas.has(id)?' ab':'')},[fila.b,h('div',{className:'edit'},[
     h('div',{className:'top'},[
       h('input',{type:'text',className:'nom',value:d.nombre||'',placeholder:'Tarea','aria-label':'Tarea',oninput:e=>{const v=e.target.value;cambiar(id,x=>{x.nombre=v})}}),
       h('span',{className:r.cls,textContent:r.txt}),
@@ -1044,6 +1054,6 @@ if(window.Plataforma)Plataforma.montar({app:'reu',
   ocultarSi:()=>document.getElementById('app').hidden,
   cambiarNombre:()=>document.getElementById('s-cam').click()});
 </script>
-<div id="app-version" aria-label="Versión de la página">v1.09</div>
+<div id="app-version" aria-label="Versión de la página">v2.00</div>
 </body>
 </html>
