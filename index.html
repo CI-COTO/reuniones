@@ -187,6 +187,8 @@ body[data-vista="resumen"] #resumen,body[data-vista="reuniones"] #lista-reus{mar
 /* ===== ingreso con nombre (igual que Plantillas) */
 .login{display:flex;min-height:100vh}
 .login[hidden]{display:none}
+/* v2.0: el ingreso propio queda de respaldo (sin plataforma), redondeado como el resto */
+.l-in{border-radius:16px}.l-ok{border-radius:999px}.l-no{border-radius:999px}.l-chips span{border-radius:999px}.l-marca i{border-radius:50%}
 .l-lado{flex:1 1 50%;background:var(--rojo);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 .l-marca{font-family:Dosis,sans-serif;font-size:24px;font-weight:700;display:flex;align-items:center;gap:10px}
 .l-marca i{width:14px;height:14px;background:#fff;display:inline-block}
@@ -970,6 +972,8 @@ async function traer(){
 function cuando(iso){const t=new Date(iso);if(isNaN(t))return '';return dm(t)+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')}
 function ponerUsuario(){
   const n=miNombre(),lg=document.getElementById('login'),ap=document.getElementById('app');
+  /* v2.0: sin nombre, la bienvenida es la de la plataforma (plataforma.js); el ingreso propio queda como respaldo si no cargó */
+  if(!n&&window.Plataforma){lg.hidden=true;ap.hidden=true;return}
   lg.hidden=!!n;ap.hidden=!n;
   if(!n){document.getElementById('l-no').hidden=true;document.getElementById('l-tit').textContent='¿Cómo te llamás?';setTimeout(()=>document.getElementById('l-nom').focus(),0);return}
   pintarAv();
@@ -992,6 +996,8 @@ document.getElementById('s-cam').addEventListener('click',()=>{
   document.getElementById('l-no').hidden=false;document.getElementById('app').hidden=true;document.getElementById('login').hidden=false;i.focus();i.select();
 });
 window.addEventListener('storage',e=>{if(e.key===NOM_K)ponerUsuario();if(e.key===AV_K)pintarAv()});
+document.addEventListener('pf:nombre',()=>{ponerUsuario();for(const id of tareas.keys())if(cards.has(id))pintar(id,true)});
+document.addEventListener('pf:perfil',pintarAv);
 /* ===== foto de perfil: se elige de las que vienen (carpeta avatares/). Queda en el navegador, en gastlyos.miAvatar,
    la misma llave para Plantillas. Se guarda también en cada tarea que editás (porAv) para mostrarla en «Última edición». */
 function pintarAv(){
@@ -1052,7 +1058,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 if(window.Plataforma)Plataforma.montar({app:'reu',
   subs:{sel:'.side .s-nav[data-vista]',id:b=>b.dataset.vista,label:b=>b.querySelector('.lbl').textContent,n:b=>{const c=b.querySelector('.cnt');return c?c.textContent:''},activo:b=>b.getAttribute('aria-current')==='page'},
   ocultarSi:()=>document.getElementById('app').hidden,
-  cambiarNombre:()=>document.getElementById('s-cam').click()});
+  pedirNombre:true});
 </script>
 <div id="app-version" aria-label="Versión de la página">v2.00</div>
 </body>
