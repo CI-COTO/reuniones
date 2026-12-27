@@ -10,7 +10,8 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - **Fuentes propias**: Montserrat, Dosis, Roboto, Inter, Oswald y Permanent Marker salen de `/fuentes/fuentes.css` (carpeta `fuentes/` del repo `CI-COTO/ci-coto.github.io`), no de Google Fonts: hay computadoras que bloquean gstatic.com y las piezas salían en Times. No volver a enlazar Google Fonts.
 
 ## Diseño (v1.01)
-- Sin esquinas redondeadas en ningún lado (regla global `border-radius:0!important`).
+- Desde la v2.0 vuelven las esquinas redondeadas (se sacó la regla global `border-radius:0!important`) y cada tarea es una tarjeta. Rojo `#E64535`.
+- Tus tareas (las que creaste, `creadoPor`, o si no tiene, `por`) llevan a la izquierda tu color del perfil (`--pf-yo`, clase `mia`). Al editar se guarda también `porCol` en el JSON (no cambia las reglas).
 - Comentarios: `textarea.auto` crece solo (`field-sizing:content` y, si el navegador no lo soporta, `crecer()` en JS).
 - Encabezado: título y Bajar .csv; la fecha de la reunión va en su propia línea debajo. Debajo, la barra de reuniones (cada reunión tiene sus propias tareas).
 - Cada tarea es una fila de una línea (fecha, nombre, quién aprueba, piezas con equipo y estado, cantidad de piezas) que se abre para editar (`abiertas`, solo en memoria). Franja roja a la izquierda si vence en 3 días o menos.
