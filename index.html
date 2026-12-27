@@ -520,6 +520,8 @@ html.pf-on .lr button.v2-rc:focus-visible{outline:3px solid var(--ink);outline-o
 .v2-seg{border-radius:4px;display:block}.v2-seg.l{background:#3a9a5b}.v2-seg.m{background:#3aa9d6}.v2-seg.t{background:var(--rojo)}.v2-seg.v{background:#eee}
 .v2-rc-l{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#444}
 .v2-rc-l span{font:inherit;font-size:12.5px;font-weight:500;color:#444;display:inline}
+@media (max-width:820px){html.pf-on #estado:empty{display:none}}
+.v2-rc-l>span.l,.v2-rc-l>span.m,.v2-rc-l>span.t{font-size:12.5px!important;font-weight:500!important;color:#444!important;font-family:Montserrat,sans-serif!important;letter-spacing:0!important}
 .v2-rc-l span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .v2-rc-l .l::before{background:#3a9a5b}.v2-rc-l .m::before{background:#3aa9d6}.v2-rc-l .t::before{background:var(--rojo)}
 html.pf-on .r-modo{display:flex;justify-content:flex-end;gap:0;margin:-74px 0 26px auto;background:#fff;border-radius:999px;padding:4px;width:fit-content;box-shadow:0 8px 22px rgba(25,25,25,.08)}
@@ -1296,6 +1298,9 @@ if(window.Plataforma)Plataforma.montar({app:'reu',
   subs:{sel:'.side .s-nav[data-vista]',id:b=>b.dataset.vista,label:b=>b.querySelector('.lbl').textContent,n:b=>{const c=b.querySelector('.cnt');return c?c.textContent:''},activo:b=>b.getAttribute('aria-current')==='page'},
   ocultarSi:()=>document.getElementById('app').hidden,
   pedirNombre:true});
+
+/* v2.0: desde Inicio, «+ Tarea» abre el tablero con una tarea nueva en En curso (/reuniones/#nueva) */
+if(location.hash==='#nueva'){history.replaceState(null,'',location.pathname+location.search);let n=0;const ir=()=>{const app=document.getElementById('app'),b=document.querySelector('[data-nueva=curso]');if(app&&!app.hidden&&b&&!document.querySelector('.v2-cargando')){b.click();return}if(++n<60)setTimeout(ir,400)};setTimeout(ir,800)}
 </script>
 <div id="app-version" aria-label="Versión de la página">v2.00</div>
 </body>
