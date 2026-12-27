@@ -229,7 +229,7 @@ body[data-vista="resumen"] #resumen,body[data-vista="reuniones"] #lista-reus{mar
 <div class="meta">
 <button class="bajar" id="bajar" type="button"><svg class="v2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6"/></svg>Bajar .csv</button>
 </div>
-<div class="dia-reu"><label class="fecha-ed" title="Cambiar la fecha de esta reunión"><span class="v2-del">Reunión del </span><span class="fecha" id="fecha"></span><svg class="v2-i v2-lapiz" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><input type="date" id="fecha-in" aria-label="Fecha de la reunión"></label></div>
+<div class="dia-reu"><button type="button" class="v2-cambiar" onclick="ver('reuniones')">Cambiar</button><label class="fecha-ed" title="Cambiar la fecha de esta reunión"><span class="v2-del">Reunión del </span><span class="fecha" id="fecha"></span><svg class="v2-i v2-lapiz" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><input type="date" id="fecha-in" aria-label="Fecha de la reunión"></label></div>
 </div>
 </header>
 <nav aria-label="Reuniones y secciones"><div class="wrap">
@@ -394,6 +394,7 @@ textarea.auto{resize:none;overflow:hidden;field-sizing:content;min-height:3.2em}
 <main>
 <div class="wrap">
 <p id="estado" aria-live="polite"></p>
+<button type="button" class="v2-fab" aria-label="Sumar una tarea" onclick="document.querySelector('[data-nueva=curso]').click()">+</button>
 <section class="grupo" id="curso"><div class="gtit"><h2>En curso</h2><i></i></div><div class="lista"></div><button class="nueva" type="button" data-nueva="curso">+ Tarea</button></section>
 <section class="grupo" id="viene"><div class="gtit"><h2>Lo que viene</h2><i></i></div><div class="lista"></div><button class="nueva" type="button" data-nueva="viene">+ Tarea</button></section>
 
@@ -411,7 +412,7 @@ textarea.auto{resize:none;overflow:hidden;field-sizing:content;min-height:3.2em}
 <section class="grupo" id="resumen">
 <div class="gtit"><h2>Resumen</h2><i></i></div>
 <div class="r-modo" role="group" aria-label="Qué resumen ver"><button type="button" class="chip" data-m="general">Todas las reuniones</button><button type="button" class="chip" data-m="reunion">Solo esta reunión</button></div>
-<div class="res"><div id="gen"></div><pre id="txt" hidden></pre></div>
+<div class="res"><div class="v2-rtop"><p id="v2-rin"></p></div><div id="gen"></div><pre id="txt" hidden></pre><p class="v2-rpie">Se escribe solo con lo que se anotó en las reuniones</p></div>
 <button class="copiar" type="button" id="copiar">Copiar resumen</button>
 </section>
 <section class="grupo" id="lista-reus"><div class="gtit"><h2>Reuniones</h2><i></i></div><div class="lr" id="lr"></div></section>
@@ -518,6 +519,7 @@ html.pf-on .lr button.v2-rc:focus-visible{outline:3px solid var(--ink);outline-o
 .v2-rc-b{display:flex;gap:4px;height:8px}
 .v2-seg{border-radius:4px;display:block}.v2-seg.l{background:#3a9a5b}.v2-seg.m{background:#3aa9d6}.v2-seg.t{background:var(--rojo)}.v2-seg.v{background:#eee}
 .v2-rc-l{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#444}
+.v2-rc-l span{font:inherit;font-size:12.5px;font-weight:500;color:#444;display:inline}
 .v2-rc-l span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .v2-rc-l .l::before{background:#3a9a5b}.v2-rc-l .m::before{background:#3aa9d6}.v2-rc-l .t::before{background:var(--rojo)}
 html.pf-on .r-modo{display:flex;justify-content:flex-end;gap:0;margin:-74px 0 26px auto;background:#fff;border-radius:999px;padding:4px;width:fit-content;box-shadow:0 8px 22px rgba(25,25,25,.08)}
@@ -538,6 +540,100 @@ html.pf-on .mas{background:none;border:0;color:var(--rojo);font-weight:700;font-
 html.pf-on .com textarea{border:1.5px solid #ddd;font-size:15px;text-transform:none;letter-spacing:0}
 html.pf-on .quien{display:flex;align-items:center;gap:8px;font-size:13px;color:#444}
 html.pf-on .quien img{width:30px;height:30px;border-radius:50%}
+
+/* ===== v2.0 (ronda 4): igual a los bocetos */
+html.pf-on .chip.out{box-shadow:0 8px 22px rgba(25,25,25,.1)}
+html.pf-on .chip.out .v2-mas{font-size:19px;font-weight:600;line-height:0;margin-right:2px}
+html.pf-on header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"hd meta" "dia dia";align-items:end;column-gap:20px}
+html.pf-on header .v2-hd{grid-area:hd}
+html.pf-on header .meta{grid-area:meta;margin:0 0 -4px;align-self:end}
+html.pf-on #curso{margin-top:-14px}
+html.pf-on header .dia-reu{grid-area:dia;margin:20px 0 0 -10px}
+html.pf-on .fecha::first-letter{text-transform:lowercase}
+html.pf-on nav .wrap{margin-top:-50px}
+html.pf-on .res-t .dia b{font-size:22px;line-height:1}
+html.pf-on .res-t .dia span{font-size:9.5px;margin-top:1px}
+html.pf-on .tarea.trabada{box-shadow:none}
+html.pf-on .tarea.trabada.mia{box-shadow:inset 5px 0 0 var(--pf-yo,#e64535)}
+html.pf-on .chp .eqb,html.pf-on .chp .t{display:none}
+.v2-eq,.v2-np,.v2-com,.v2-venc,.v2-cambiar,.v2-fab,.v2-rpie,.v2-rcols{display:none}
+.v2-rtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.v2-rtop p{margin:0}
+html.pf-on .chp{padding:3px 10px 3px 8px;gap:6px}
+html.pf-on .chp .v2-eq{display:inline}
+html.pf-on .chp .v2-est{color:inherit}
+html.pf-on .ra{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+html.pf-on .v2-com{display:inline-flex;align-items:center;gap:4px;color:#444;font-weight:600}
+html.pf-on .v2-com i{width:14px;height:12px;border:2px solid currentColor;border-radius:2px;position:relative;display:inline-block}
+html.pf-on .v2-com i::after{content:"";position:absolute;left:1px;bottom:-5px;border:3px solid transparent;border-top-color:currentColor;border-left-color:currentColor}
+html.pf-on .v2-venc{display:inline-block;background:var(--rojo);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px}
+html.pf-on .v2-viejo-r{display:none}
+html.pf-on .g-in{display:none}
+html.pf-on #resumen .res{padding:24px 26px 18px}
+html.pf-on .v2-rtop{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+html.pf-on .v2-rtop p{margin:0;color:#444;font-size:14.5px;font-weight:600}
+html.pf-on #resumen .v2-rtop .copiar{margin:0}
+html.pf-on .v2-rcols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+html.pf-on .v2-rcols>div{display:flex;flex-direction:column;gap:18px}
+html.pf-on .v2-rb h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;padding:10px 14px;border-radius:12px;font:700 15px Montserrat,sans-serif;background:var(--bg)}
+html.pf-on .v2-rb h3 i{width:9px;height:9px;border-radius:50%;background:var(--pt);flex:none}
+html.pf-on .v2-rb h3 span{margin-left:auto;font-size:13px}
+html.pf-on .v2-rb.r{--bg:#fdeceb;--pt:var(--rojo)}html.pf-on .v2-rb.a{--bg:#fdf1d9;--pt:#d29b13}html.pf-on .v2-rb.m{--bg:#e4f3fa;--pt:#3aa9d6}
+html.pf-on .v2-rb.s{--bg:#f1f1f1;--pt:#9a9a9a}html.pf-on .v2-rb.l{--bg:#e3f2e7;--pt:#3a9a5b}html.pf-on .v2-rb.p{--bg:#ececec;--pt:#191919}
+html.pf-on .v2-ri{padding:8px 14px}
+html.pf-on .v2-ri b{display:block;font-size:14px}
+html.pf-on .v2-ri p{margin:2px 0 0;font-size:12.5px;color:#666;line-height:1.45}
+html.pf-on .v2-rpie{display:block;text-align:center;color:#888;font-size:12px;margin:22px 0 0}
+@media(max-width:820px){
+  html.pf-on header .wrap{display:block;margin-top:0;padding-top:4px}
+  html.pf-on .v2-hd,html.pf-on header .meta{display:none}
+  html.pf-on .dia-reu{display:flex;align-items:center;justify-content:space-between;margin:6px 0 0!important;flex-direction:row-reverse}
+  html.pf-on .v2-del,html.pf-on .v2-lapiz{display:none}
+  html.pf-on .fecha{font-size:22px;padding-bottom:10px;background:linear-gradient(var(--rojo),var(--rojo)) left bottom/40px 4px no-repeat}
+  html.pf-on .fecha::first-letter{text-transform:uppercase}
+  html.pf-on .v2-cambiar{display:block;border:0;background:none;color:var(--rojo);font:700 15px Montserrat,sans-serif;padding:8px 0;cursor:pointer}
+  body[data-vista="tablero"] nav{display:none}
+  html.pf-on nav .wrap{justify-content:flex-start;margin-top:8px}
+  html.pf-on .grupo:not(#resumen){background:none;box-shadow:none;padding:0;margin-top:18px}
+  html.pf-on main{padding-top:0}
+  html.pf-on #curso{margin-top:6px}
+  html.pf-on .gtit{background:none;padding:0 0 8px}
+  html.pf-on .gtit h2{font-size:21px}
+  html.pf-on .tarea{background:#fff;border:0;border-radius:18px;box-shadow:0 10px 26px rgba(25,25,25,.08);margin-bottom:12px}
+  html.pf-on .res-t{grid-template-columns:48px minmax(0,1fr) 34px;row-gap:12px;padding:14px 14px 14px 16px}
+  html.pf-on .res-t .chips{grid-column:1/-1;grid-row:2}
+  html.pf-on .res-t .prog,html.pf-on .res-t .chev,html.pf-on .v2-quien b{display:none}
+  html.pf-on .v2-quien{grid-column:3;grid-row:1;align-self:start;justify-content:flex-end}
+  html.pf-on .v2-np{display:inline}
+  html.pf-on .ra{gap:0}
+  html.pf-on .ra .v2-com{margin-left:8px}
+  html.pf-on .v2-fab{display:grid;place-items:center;position:fixed;right:18px;bottom:calc(var(--pf-abajo,0px) + 18px);width:56px;height:56px;border-radius:50%;border:0;background:var(--rojo);color:#fff;font-size:30px;font-weight:400;line-height:1;box-shadow:0 10px 24px rgba(230,69,53,.35);z-index:50;cursor:pointer}
+  body:not([data-vista="tablero"]) .v2-fab{display:none}
+  html.pf-on .v2-rcols{grid-template-columns:1fr}
+  html.pf-on .v2-rtop{flex-direction:column;align-items:flex-start;padding-right:0}
+}
+html.pf-on #gen{max-width:none}
+html.pf-on #gen .v2-rb h3{font:700 15px Montserrat,sans-serif;margin:0 0 6px;color:#191919}
+html.pf-on #gen .v2-ri p{margin:2px 0 0;font-size:12.5px;color:#666;line-height:1.45;max-width:none}
+html.pf-on .r-modo{margin-top:-82px}
+/* tarea abierta como el boceto: Tarea · Fecha límite · Aprueba arriba, piezas, comentarios y «Borrar tarea» */
+html.pf-on .edit{position:relative;display:none;grid-template-columns:minmax(0,1.25fr) minmax(0,2fr);column-gap:16px;padding:6px 18px 18px}
+html.pf-on .tarea.ab .edit{display:grid}
+html.pf-on .edit>*{grid-column:1/-1}
+html.pf-on .edit>.top{grid-column:1;display:block;margin-top:14px}
+html.pf-on .edit>.top::before{content:"Tarea";display:block;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:700;color:#444;margin-bottom:6px}
+html.pf-on .edit .top .nom{width:100%;margin:0;font-size:15px}
+html.pf-on .edit .top .badge{display:none}
+html.pf-on .edit .top .x{position:absolute;right:18px;bottom:22px;width:auto;height:auto;background:none;border:0;color:var(--rojo);font-size:0;padding:6px 0}
+html.pf-on .edit .top .x::after{content:"Borrar tarea";font:700 14px Montserrat,sans-serif}
+html.pf-on .edit>.datos{grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:14px;padding:0;border:0;align-items:end}
+html.pf-on .edit>.datos label{flex-direction:column;align-items:stretch;gap:6px}
+html.pf-on .edit>.datos select{min-height:44px}
+html.pf-on .edit>.cols{margin-top:18px;padding:0}
+html.pf-on .edit>.cols span{display:none}
+html.pf-on .edit>.cols::before{content:"Piezas";text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:700;color:#444}
+html.pf-on .edit .quien{padding-right:130px}
+html.pf-on .edit>.mas{justify-self:start;background:none;border:0;color:var(--rojo);font-weight:700;padding:8px 0}
+@media(max-width:820px){html.pf-on .edit{grid-template-columns:1fr}html.pf-on .edit>.top,html.pf-on .edit>.datos{grid-column:1}html.pf-on .edit>.datos{grid-template-columns:1fr 1fr}html.pf-on .edit .quien{padding-right:0;padding-bottom:30px}}
 </style>
 <div id="toast" hidden><span id="toast-t"></span><button type="button" id="undo">Deshacer</button></div>
 
@@ -550,7 +646,7 @@ const ETAPAS=[['curso','En curso'],['viene','Lo que viene']];
 const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const hoy=new Date();hoy.setHours(0,0,0,0);
 let hoyTxt='';
-const ponerFecha=dt=>{hoyTxt=DIAS[dt.getDay()]+' '+dt.getDate()+'/'+(dt.getMonth()+1);document.getElementById('fecha').textContent=hoyTxt};
+const ponerFecha=dt=>{hoyTxt=DIAS[dt.getDay()]+' '+dt.getDate()+'/'+(dt.getMonth()+1);document.getElementById('fecha').textContent=DIAS[dt.getDay()]+' '+dt.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][dt.getMonth()]};
 const iso=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
 const fIn=document.getElementById('fecha-in');
 /* cada tarea pertenece a una reunión (fecha AAAA-MM-DD); las cargadas antes de esto son de la del 14/12 */
@@ -681,11 +777,11 @@ function resumenFila(id,d,r){
     if(abiertas.has(id))abiertas.delete(id);else abiertas.add(id);pintar(id,true);
     if(abiertas.has(id))cards.get(id)?.querySelector('.edit .nom')?.focus({preventScroll:true});
   }},[
-    r.lim?h('div',{className:'dia'+(urg?' urg':'')},[h('b',{textContent:dm(r.lim)}),h('span',{textContent:DIAS[r.lim.getDay()].slice(0,3)})]):h('div',{className:'dia sin'},h('b',{textContent:'Sin fecha'})),
+    r.lim?h('div',{className:'dia'+(urg?' urg':''),title:DIAS[r.lim.getDay()]+' '+dm(r.lim)},[h('b',{textContent:String(r.lim.getDate())}),h('span',{textContent:['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][r.lim.getMonth()]})]):h('div',{className:'dia sin'},h('b',{textContent:'Sin fecha'})),
     h('div',{},[h('div',{className:'rn'+(d.nombre?'':' vac'),textContent:d.nombre||'Tarea sin nombre'}),
-      h('div',{className:'ra',textContent:(d.aprueba?'Aprueba '+d.aprueba:'Sin aprobador')+((d.comentarios||'').trim()?' · 💬':'')+(r.trab?' · Trabada':'')+(r.vencida?' · Vencida':'')})]),
-    h('div',{className:'chips'},ps.filter(p=>p.pieza).length?ps.filter(p=>p.pieza).map(p=>h('span',{className:'chp '+ECL(p.estado),title:(p.equipo?p.equipo+' · ':'')+(p.estado||'Por empezar')},[
-      h('span',{className:'eqb '+eqL(p.equipo),textContent:eqL(p.equipo)}),h('span',{className:'pt'}),h('span',{className:'t',textContent:p.pieza}),h('span',{className:'v2-est',textContent:' · '+(p.estado||'Por empezar')})])):h('span',{className:'ra',textContent:'Sin piezas'})),
+      h('div',{className:'ra'},[d.aprueba?'Aprueba '+d.aprueba:'Sin aprobador',h('span',{className:'v2-np',textContent:' · '+(ps.length===1?'1 pieza':ps.length+' piezas')}),(d.comentarios||'').split(/\n+/).filter(x=>x.trim()).length?h('span',{className:'v2-com',title:'Comentarios'},[h('i',{'aria-hidden':'true'}),String((d.comentarios||'').split(/\n+/).filter(x=>x.trim()).length)]):null,r.vencida?h('span',{className:'v2-venc',textContent:'Vencida'}):null])]),
+    h('div',{className:'chips'},ps.filter(p=>p.pieza).length?ps.filter(p=>p.pieza).map(p=>h('span',{className:'chp '+ECL(p.estado),title:p.pieza+' · '+(p.equipo?p.equipo+' · ':'')+(p.estado||'Por empezar')},[
+      h('span',{className:'eqb '+eqL(p.equipo),textContent:eqL(p.equipo)}),h('span',{className:'pt'}),h('span',{className:'t',textContent:p.pieza}),h('span',{className:'v2-eq',textContent:(p.equipo||'Sin equipo')}),h('span',{className:'v2-est',textContent:' · '+(p.estado||'Por empezar')})])):h('span',{className:'ra',textContent:'Sin piezas'})),
     h('div',{className:'prog',textContent:ps.length===1?'1 pieza':ps.length+' piezas'}),
     quienFila(d),
     svg
@@ -891,11 +987,17 @@ let modoRes='general',txtGeneral='';
 function pintarGeneral(){
   const g=general(),tit='Resumen de las reuniones, Diseño & Contenidos';
   txtGeneral=[tit,'',g.intro,...g.bloques.flatMap(([t,xs])=>['',t.toUpperCase(),...xs.map(x=>'• '+x.nom+': '+x.txt)])].join('\n');
-  document.getElementById('gen').replaceChildren(h('p',{className:'g-in',textContent:g.intro}),...g.bloques.flatMap(([t,xs])=>[h('h3',{textContent:t}),...xs.map(x=>h('p',{},[h('b',{textContent:x.nom+'. '}),x.txt]))]));
+  const COLR={'Atrasado':'r','Trabado':'r','Quedó pendiente y no se volvió a hablar':'a','En marcha':'m','Sin empezar y sin fecha':'s','Cerrado':'l','Próximos 7 días':'p'};
+  const IZQ=['Atrasado','Trabado','Quedó pendiente y no se volvió a hablar','Sin empezar y sin fecha'];
+  const tarj=([t,xs])=>h('section',{className:'v2-rb '+(COLR[t]||'s')},[h('h3',{},[h('i',{'aria-hidden':'true'}),t,h('span',{textContent:String(xs.length)})]),...xs.map(x=>h('div',{className:'v2-ri'},[h('b',{textContent:x.nom}),h('p',{textContent:x.txt})]))]);
+  document.getElementById('gen').replaceChildren(h('p',{className:'g-in',textContent:g.intro}),...g.bloques.flatMap(([t,xs])=>[h('h3',{className:'v2-viejo-r',textContent:t}),...xs.map(x=>h('p',{className:'v2-viejo-r'},[h('b',{textContent:x.nom+'. '}),x.txt]))]),
+    h('div',{className:'v2-rcols'},[h('div',{},g.bloques.filter(b=>IZQ.includes(b[0])).map(tarj)),h('div',{},g.bloques.filter(b=>!IZQ.includes(b[0])).map(tarj))]));
+  const rin=document.getElementById('v2-rin');if(rin)rin.textContent=modoRes==='general'?'La historia de cada tema, de todas las reuniones':'Lo que se habló en la reunión del '+(actual?corta(actual):'');
   document.getElementById('gen').hidden=modoRes!=='general';document.getElementById('txt').hidden=modoRes==='general';
   for(const b of document.querySelectorAll('.r-modo button')){b.classList.toggle('on',b.dataset.m===modoRes);b.setAttribute('aria-pressed',String(b.dataset.m===modoRes));if(b.dataset.m==='reunion')b.textContent='Solo la reunión '+(actual?corta(actual):'')}
 }
 for(const b of document.querySelectorAll('.r-modo button'))b.addEventListener('click',()=>{modoRes=b.dataset.m;pintarGeneral()});
+document.querySelector('.v2-rtop').append(document.getElementById('copiar'));
 
 /* reuniones: las tres últimas a la vista, el resto en Anteriores */
 const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -910,12 +1012,14 @@ function navReu(forzar){
   const R=reuniones(),key=actual+'|'+R.join(',');
   if(key===navKey&&!forzar)return;navKey=key;
   const top=R.slice(0,3);
-  const chip=(f,cls)=>h('button',{type:'button',className:'chip'+cls,textContent:'Reunión '+dm(fecha(f)),onclick:()=>{if(document.body.dataset.vista==='resumen')modoRes='reunion';elegir(f)}});
+  const etq=f=>DIAS[fecha(f).getDay()].slice(0,3)+' '+dm(fecha(f));
+  const chip=(f,cls)=>h('button',{type:'button',className:'chip'+cls,textContent:etq(f),onclick:()=>{if(document.body.dataset.vista==='resumen')modoRes='reunion';elegir(f)}});
   const kids=top.map(f=>{const b=chip(f,f===actual?' on':'');if(f===actual)b.setAttribute('aria-current','true');return b});
-  if(!top.includes(actual)){const b=chip(R[0],' temp');b.textContent='Reunión '+dm(fecha(actual))+'  ×';b.title='Volver a la última reunión';b.setAttribute('aria-current','true');kids.push(b)}
+  if(!top.includes(actual)){const b=chip(R[0],' temp');b.textContent=etq(actual)+'  ×';b.title='Volver a la última reunión';b.setAttribute('aria-current','true');kids.push(b)}
   if(R.length>3)kids.push(h('button',{type:'button',className:'chip',id:'anteriores',textContent:'Anteriores ▾','aria-haspopup':'true','aria-expanded':String(!pop.hidden),onclick:e=>{e.stopPropagation();pop.hidden?abrirPop(e.currentTarget):cerrarPop()}}));
   const nIn=h('input',{type:'date','aria-label':'Fecha de la nueva reunión',onclick:()=>{try{nIn.showPicker?.()}catch(e){}},onchange:()=>{const v=nIn.value;nIn.value='';if(fecha(v))nueva(v)}});
-  kids.push(h('label',{className:'chip out',title:'Elegí la fecha de la nueva reunión'},['+ Nueva reunión',nIn]));
+  kids.reverse();
+  kids.push(h('label',{className:'chip out',title:'Elegí la fecha de la nueva reunión'},[h('span',{className:'v2-mas',textContent:'+'}),' Nueva reunión',nIn]));
   document.getElementById('reus').replaceChildren(...kids);
 }
 function abrirPop(btn){
