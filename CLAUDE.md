@@ -44,6 +44,11 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - «N nuevos»: `reunion.vistos` en el navegador (fecha del último comentario visto por tarea; la llave vacía es desde cuándo se cuenta). Lo que se está escribiendo queda en `reunion.borrador`.
 - Resumen, Teams y .csv suman los pasos pendientes y los comentarios (`notas()`).
 
+## Tarea completada (v2.03)
+- La tarea queda «Completada» sola cuando todas sus piezas están en «Lista», y vuelve atrás si se reabre una o se suma otra sin terminar. No se guarda nada: lo calcula `info(d).lista` a partir de las piezas (sin campo ni regla nueva). Sin piezas no se completa, y una pieza recién sumada y en blanco no cuenta (`enBlanco()`).
+- En el Tablero sale de «En curso» o «Lo que viene» y pasa al bloque «Completadas» (`#completadas`, al final; sin completadas no aparece). Lo decide `lugar(d)`; `etapa` no cambia, así que al reabrirla vuelve a su bloque.
+- Se ve en la fila (`.v2-comp`), en la columna Bloque del .csv, en Teams («Completadas», sea de En curso o de Lo que viene) y en el Inicio, que ya no las cuenta ni las lista en curso. `plataforma.js` repite la misma cuenta: si cambia una, cambiar la otra.
+
 ## Guardado (v2.02): no pierde cambios
 - `cambiar()` → `ensuciar()` anota la tarea en `pend` y en `reunion.pend.<id>` (`{base, d, borrar, rev, env}`; `base` = cómo estaba en la nube al empezar a editar) → `subir()`: lee la tarea, combina con `fundir(base, mío, nube)` campo por campo y pieza por pieza, y escribe con `currentDocument.updateTime`: si otra persona escribió en el medio, la nube lo rechaza y se repite. **No volver a escribir la tarea entera sin pasar por `subir()`.**
 - Si los dos cambiaron el mismo dato queda lo propio y se pregunta (`choques`). Si falla, se reintenta solo (5 a 60 s, al volver la conexión y al volver a la pestaña) y se ve «Sin subir». Borrar también queda pendiente.
