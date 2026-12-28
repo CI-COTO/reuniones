@@ -149,8 +149,8 @@ header .wrap{padding-top:30px;padding-bottom:18px}
 .app.plegado .s-nav:hover::after,.app.plegado .s-nav:focus-visible::after,.app.plegado .s-yo:hover::after{content:attr(data-tip);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:6px 10px;white-space:nowrap;z-index:20;pointer-events:none}
 /* vistas del menú */
 body[data-vista="tablero"] #resumen,body[data-vista="tablero"] #lista-reus{display:none}
-body[data-vista="resumen"] #curso,body[data-vista="resumen"] #viene,body[data-vista="resumen"] #lista-reus{display:none}
-body[data-vista="reuniones"] #curso,body[data-vista="reuniones"] #viene,body[data-vista="reuniones"] #resumen{display:none}
+body[data-vista="resumen"] #curso,body[data-vista="resumen"] #viene,body[data-vista="resumen"] #completadas,body[data-vista="resumen"] #lista-reus{display:none}
+body[data-vista="reuniones"] #curso,body[data-vista="reuniones"] #viene,body[data-vista="reuniones"] #completadas,body[data-vista="reuniones"] #resumen{display:none}
 body[data-vista="resumen"] #resumen,body[data-vista="reuniones"] #lista-reus{margin-top:8px}
 .lr{display:block;outline:1px solid var(--line);outline-offset:-1px;background:var(--bg)}
 .lr .mes{font-family:Dosis,sans-serif;font-weight:700;font-size:15px;color:var(--rojo);text-transform:uppercase;letter-spacing:.05em;padding:14px 18px 6px;border-top:1px solid var(--line)}
@@ -358,6 +358,7 @@ textarea.auto{resize:none;overflow:hidden;field-sizing:content;min-height:3.2em}
 <button type="button" class="v2-fab" aria-label="Sumar una tarea" onclick="document.querySelector('[data-nueva=curso]').click()">+</button>
 <section class="grupo" id="curso"><div class="gtit"><h2>En curso</h2><i></i></div><div class="lista"></div><button class="nueva" type="button" data-nueva="curso">+ Tarea</button></section>
 <section class="grupo" id="viene"><div class="gtit"><h2>Lo que viene</h2><i></i></div><div class="lista"></div><button class="nueva" type="button" data-nueva="viene">+ Tarea</button></section>
+<section class="grupo" id="completadas" hidden><div class="gtit"><h2>Completadas</h2><i></i></div><div class="lista"></div></section>
 
 <style>
 .res{background:var(--bg);border-radius:24px;padding:24px clamp(16px,2.4vw,32px)}
@@ -506,7 +507,7 @@ html.pf-on .res-t .dia span{font-size:9.5px;margin-top:1px}
 html.pf-on .tarea.trabada{box-shadow:none}
 html.pf-on .tarea.trabada.mia{box-shadow:inset 5px 0 0 var(--pf-yo,#e64535)}
 html.pf-on .chp .eqb,html.pf-on .chp .t{display:none}
-.v2-eq,.v2-np,.v2-com,.v2-venc,.v2-cambiar,.v2-fab,.v2-rpie,.v2-rcols{display:none}
+.v2-eq,.v2-np,.v2-com,.v2-venc,.v2-comp,.v2-cambiar,.v2-fab,.v2-rpie,.v2-rcols{display:none}
 .v2-rtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.v2-rtop p{margin:0}
 html.pf-on .chp{padding:3px 10px 3px 8px;gap:6px}
 html.pf-on .chp .v2-eq{display:inline}
@@ -516,6 +517,10 @@ html.pf-on .v2-com{display:inline-flex;align-items:center;gap:4px;color:#444;fon
 html.pf-on .v2-com i{width:14px;height:12px;border:2px solid currentColor;border-radius:2px;position:relative;display:inline-block}
 html.pf-on .v2-com i::after{content:"";position:absolute;left:1px;bottom:-5px;border:3px solid transparent;border-top-color:currentColor;border-left-color:currentColor}
 html.pf-on .v2-venc{display:inline-block;background:var(--rojo);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px}
+html.pf-on .v2-comp{display:inline-flex;align-items:center;gap:5px;background:#2c7a47;color:#fff;font-size:12px;font-weight:700;line-height:1.4;padding:3px 11px 3px 9px;border-radius:999px;white-space:nowrap}
+html.pf-on #completadas[hidden]{display:none}
+html.pf-on .tarea{scroll-margin-top:calc(var(--pf-arriba,0px) + 88px)}
+html.pf-on .v2-comp::before{content:"";width:4px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-2px 3px 0 2px;flex:none}
 html.pf-on .v2-viejo-r{display:none}
 html.pf-on .g-in{display:none}
 html.pf-on #resumen .res{padding:24px 26px 18px}
@@ -556,6 +561,7 @@ html.pf-on .v2-rpie{display:block;text-align:center;color:#888;font-size:12px;ma
   html.pf-on .v2-np{display:inline}
   html.pf-on .ra{gap:0}
   html.pf-on .ra .v2-com{margin-left:8px}
+  html.pf-on .ra .v2-comp{flex:none;margin:5px 100% 0 0} /* siempre en su propio renglón */
   html.pf-on .v2-fab{display:grid;place-items:center;position:fixed;right:18px;bottom:calc(var(--pf-abajo,0px) + 18px);width:56px;height:56px;border-radius:50%;border:0;background:var(--rojo);color:#fff;font-size:30px;font-weight:400;line-height:1;box-shadow:0 10px 24px rgba(230,69,53,.35);z-index:50;cursor:pointer}
   body:not([data-vista="tablero"]) .v2-fab{display:none}
   html.pf-on .v2-rcols{grid-template-columns:1fr}
@@ -738,17 +744,22 @@ function sel(ops,val,on,label){
   s.value=val||'';return s;
 }
 
+/* v2.03: la tarea queda «Completada» sola cuando todas sus piezas están en Lista; no se guarda, sale de las piezas.
+   Una pieza recién sumada y todavía en blanco no cuenta; sin piezas no se completa. El Inicio (plataforma.js) usa la misma cuenta. */
+const enBlanco=p=>!['pieza','equipo','limite','necesita','comentario'].some(c=>String(p[c]||'').trim())&&(p.estado||'Por empezar')==='Por empezar';
 function info(d){
-  const ps=d.piezas||[];
+  const ps=(d.piezas||[]).filter(p=>!enBlanco(p));
   const trab=ps.some(p=>p.estado==='Trabada');
   const lista=ps.length>0&&ps.every(p=>p.estado==='Lista');
   const lim=fecha(d.limite);
   let txt='Por empezar',cls='badge';
   if(trab){txt='Trabada';cls='badge rojo'}
-  else if(lista){txt='Lista';cls='badge lista'}
+  else if(lista){txt='Completada';cls='badge lista'}
   else if(ps.some(p=>p.estado&&p.estado!=='Por empezar'))txt='En proceso';
   return {trab,lista,lim,vencida:lim&&lim<hoy&&!lista,txt,cls};
 }
+/* dónde se ve en el Tablero: las completadas, en su propio bloque; etapa sigue guardada, así que si se reabre vuelve a donde estaba */
+const lugar=d=>info(d).lista?'completadas':etapa(d);
 
 /* guardar: escribe al rato; repintar: solo cuando hace falta y sin pisar lo que se está escribiendo */
 function cambiar(id,fn,modo){
@@ -998,7 +1009,7 @@ function resumenFila(id,d,r){
     h('div',{},[h('div',{className:'rn'+(d.nombre?'':' vac'),textContent:d.nombre||'Tarea sin nombre'}),
       h('div',{className:'ra'},[d.aprueba?'Aprueba '+d.aprueba:'Sin aprobador',h('span',{className:'v2-np',textContent:' · '+(ps.length===1?'1 pieza':ps.length+' piezas')}),
         nc?h('span',{className:'v2-com',title:'Comentarios'},[h('i',{'aria-hidden':'true'}),String(nc),nn&&!abiertas.has(id)?h('span',{className:'t3-nue',textContent:nn+(nn===1?' nuevo':' nuevos')}):null]):null,
-        r.vencida?h('span',{className:'v2-venc',textContent:'Vencida'}):null,h('span',{className:'t3-sin',hidden:true,textContent:'Sin subir'})])]),
+        r.vencida?h('span',{className:'v2-venc',textContent:'Vencida'}):null,r.lista?h('span',{className:'v2-comp',textContent:'Completada'}):null,h('span',{className:'t3-sin',hidden:true,textContent:'Sin subir'})])]),
     h('div',{className:'chips'},conN.length?conN.map(p=>h('span',{className:'chp '+ECL(p.estado),title:p.pieza+' · '+(p.equipo?p.equipo+' · ':'')+(p.estado||'Por empezar')},[
       h('span',{className:'eqb '+eqL(p.equipo),textContent:eqL(p.equipo)}),h('span',{className:'pt'}),h('span',{className:'t',textContent:p.pieza}),h('span',{className:'v2-eq',textContent:(p.equipo||'Sin equipo')}),h('span',{className:'v2-est',textContent:' · '+(p.estado||'Por empezar')})])):h('span',{className:'ra',textContent:'Sin piezas'})),
     h('div',{className:'prog',textContent:ps.length===1?'1 pieza':ps.length+' piezas'}),
@@ -1129,7 +1140,7 @@ function card(id){
       h('label',{},['Tarea',cc(h('input',{type:'text',className:'nom',value:d.nombre||'',oninput:e=>{const v=e.target.value;cambiar(id,x=>{x.nombre=v})}}),'nombre')]),
       h('label',{},['Fecha límite',cc(h('input',{type:'date',value:d.limite||'',onchange:e=>{const v=e.target.value;cambiar(id,x=>{x.limite=v},'luego')}}),'limite')]),
       h('label',{},['Aprueba',cc(h('input',{type:'text',className:'apr',value:d.aprueba||'',oninput:e=>{const v=e.target.value;cambiar(id,x=>{x.aprueba=v})}}),'aprueba')]),
-      h('label',{},['Bloque',cc(sel(ETAPAS,etapa(d),e=>{const v=e.target.value;cambiar(id,x=>{x.etapa=v;delete x.cerrada},'ya');cards.get(id)?.scrollIntoView({behavior:'smooth',block:'center'})},'Bloque'),'etapa')])
+      h('label',{},['Bloque',r.lista?h('select',{disabled:true,'aria-label':'Bloque',title:'Si se reabre una pieza, vuelve a '+ETAPAS.find(e=>e[0]===etapa(d))[1]},h('option',{textContent:'Completadas'})):cc(sel(ETAPAS,etapa(d),e=>{const v=e.target.value;cambiar(id,x=>{x.etapa=v;delete x.cerrada},'ya');cards.get(id)?.scrollIntoView({behavior:'smooth',block:'center'})},'Bloque'),'etapa')])
     ]):null,
     h('section',{className:ed?'':'t3-pzs','aria-label':'Piezas'},[
       ed?h('h3',{className:'t3-tit',textContent:'Piezas',style:'margin-bottom:8px'}):null,
@@ -1168,7 +1179,7 @@ function pintar(id,forzar){
   const act=viejo&&viejo.contains(document.activeElement)?document.activeElement:null,CT='input,select,button,textarea,summary';
   const foco=act?{c:act.dataset.c,i:[...viejo.querySelectorAll(CT)].indexOf(act)}:null;
   if(foco)try{foco.s=[act.selectionStart,act.selectionEnd]}catch(e){}
-  const nuevo=card(id);
+  const nuevo=card(id),g0=viejo?.parentNode;
   if(viejo)viejo.replaceWith(nuevo);
   cards.set(id,nuevo);
   ubicar(id);
@@ -1177,6 +1188,7 @@ function pintar(id,forzar){
     x?.focus({preventScroll:true});if(x&&foco.s&&foco.s[0]!=null)try{x.setSelectionRange(...foco.s)}catch(e){}
   }
   vacios();
+  if(act&&g0&&g0!==nuevo.parentNode)nuevo.scrollIntoView({behavior:'smooth',block:'start'}); /* cambió de bloque mientras se la editaba: la pantalla la acompaña */
 }
 
 /* cambió por otra persona (o por la mezcla): se actualiza aunque se esté escribiendo, sin mover el cursor. Una fecha a medio poner no se toca */
@@ -1187,7 +1199,7 @@ function pintarLejos(id){
 }
 
 function ubicar(id){
-  const el=cards.get(id),g=document.querySelector('#'+etapa(tareas.get(id))+' .lista');
+  const el=cards.get(id),g=document.querySelector('#'+lugar(tareas.get(id))+' .lista');
   const ids=[...g.children].map(c=>c.dataset.id).filter(x=>x&&x!==id&&tareas.has(x)).sort(orden);
   const sig=ids.find(x=>orden(id,x)<0);
   const ref=sig?cards.get(sig):null;
@@ -1195,6 +1207,8 @@ function ubicar(id){
 }
 
 function vacios(){
+  const comp=document.getElementById('completadas'),nc=comp.querySelector('.lista').children.length;
+  comp.hidden=!nc;comp.querySelector('.gtit i').textContent=nc+(nc===1?' tarea':' tareas');
   for(const g of document.querySelectorAll('#curso,#viene')){
     const l=g.querySelector('.lista');const v=g.querySelector('.vacio');
     const n=l.children.length;g.querySelector('.gtit i').textContent=n?n+(n===1?' tarea':' tareas'):'';
@@ -1207,7 +1221,7 @@ function vacios(){
 function armar(){
   juntarCaras();
   const todas=[...tareas.keys()].filter(id=>reu(tareas.get(id))===actual).sort(orden).map(id=>tareas.get(id));
-  const curso=todas.filter(d=>etapa(d)==='curso'),viene=todas.filter(d=>etapa(d)==='viene');
+  const curso=todas.filter(d=>etapa(d)==='curso'),viene=todas.filter(d=>etapa(d)==='viene'&&!info(d).lista);
   const lim=d=>{const f=fecha(d.limite);return f?'límite '+dm(f):'sin fecha límite'};
       const nom=d=>d.nombre||'Tarea sin nombre';
     const limP=(p,d)=>{const f=fecha(p.limite);return f?'límite '+dm(f):lim(d)};
@@ -1226,8 +1240,8 @@ function armar(){
   const coms=curso.filter(d=>notas(d)).map(d=>nom(d)+'. '+notas(d));
   if(coms.length)L.push('','Comentarios y próximos pasos',...coms);
   const listas=[];
-  for(const d of curso)if(info(d).lista)listas.push(nom(d)+'.');
-  if(listas.length)L.push('','Listo',...listas);
+  for(const d of todas)if(info(d).lista)listas.push(nom(d)+'.');
+  if(listas.length)L.push('','Completadas',...listas);
   if(viene.length)L.push('','Lo que viene',...viene.map(d=>nom(d)+', '+lim(d)+'.'));
   document.getElementById('txt').textContent=L.join('\n');
   pintarGeneral();
@@ -1494,7 +1508,7 @@ document.getElementById('bajar').addEventListener('click',()=>{
   const fd=s=>{const f=fecha(s);return f?f.getDate()+'/'+(f.getMonth()+1)+'/'+f.getFullYear():''};
   const filas=[['Bloque','Tarea','Fecha límite','Aprueba','Pieza','Equipo','Estado','Fecha límite pieza','Comentarios y próximos pasos']];
   for(const id of [...tareas.keys()].filter(id=>reu(tareas.get(id))===actual).sort(orden)){
-    const d=tareas.get(id),b=etapa(d)==='curso'?'En curso':'Lo que viene';
+    const d=tareas.get(id),b={curso:'En curso',viene:'Lo que viene',completadas:'Completadas'}[lugar(d)];
     const ps=(d.piezas||[]).length?d.piezas:[{}];
     ps.forEach((p,k)=>filas.push([b,d.nombre||'',fd(d.limite),d.aprueba||'',p.pieza||'',p.equipo||'',p.pieza||p.estado?(p.estado||''):'',fd(p.limite),k===0?notas(d,true):'']));
   }
@@ -1654,6 +1668,6 @@ if(window.Plataforma)Plataforma.montar({app:'reu',
 /* v2.0: desde Inicio, «+ Tarea» abre el tablero con una tarea nueva en En curso (/reuniones/#nueva) */
 if(location.hash==='#nueva'){history.replaceState(null,'',location.pathname+location.search);let n=0;const ir=()=>{const app=document.getElementById('app'),b=document.querySelector('[data-nueva=curso]');if(app&&!app.hidden&&b&&!document.querySelector('.v2-cargando')){b.click();return}if(++n<60)setTimeout(ir,400)};setTimeout(ir,800)}
 </script>
-<div id="app-version" aria-label="Versión de la página">v2.02</div>
+<div id="app-version" aria-label="Versión de la página">v2.03</div>
 </body>
 </html>
