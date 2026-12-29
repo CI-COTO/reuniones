@@ -38,6 +38,12 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
 - `hist` en cada tarea (`anotar()`): `{t: día, k: pieza ('' = la tarea), c: 'estado'|'limite', de, a}`. La copia se lleva la historia. Las piezas llevan un id `k` desde su primera edición. Lo cambiado antes de la v1.09 no tiene fecha: por eso dice "ya está lista" sin el día.
 - El contador de Reuniones del menú y del Inicio (`plataforma.js`) saltea las tareas que ya pasaron a una reunión siguiente.
 
+## Banco de ideas: ideas y proyectos a futuro (v2.04)
+- Bloque `#ideas` del Tablero, entre «Lo que viene» y «Completadas». Sin fecha, el mismo en todas las reuniones. Cada uno: tipo (idea o proyecto), título, detalle, quién lo propuso, me gusta, comentarios, Editar (con Borrar) y «Pasar a tarea».
+- Se guardan en la misma colección `reunion` y con la misma forma `{json, u}` (**sin regla nueva**): el JSON lleva `tipo: 'idea'|'proyecto'`, `titulo`, `detalle`, `creado`, `creadoPor`, `creadoAv`, `creadoCol`, `votos: [{i, n}]` y `coms`. **Nunca `nombre`**: por eso el Inicio y los avisos (`plataforma.js`) no las cuentan como tareas.
+- Viven en el mismo mapa `tareas` y se guardan con el mismo `subir()`/`fundir()`. `esIdea(d)` las separa: `reu()` les da `''` y `reuniones()` las saltea, así no entran en Tablero, Resumen, Teams, .csv ni en la reunión siguiente.
+- «Pasar a tarea» crea una tarea en «Lo que viene» de la reunión abierta, con `idea` = id de la idea, el detalle en `comentarios` y los comentarios. La idea no se borra: se esconde mientras exista alguna tarea con ese `idea`; si se borra la tarea, vuelve al Banco de ideas.
+
 ## Tarea abierta: línea de tiempo (v2.02)
 - Piezas en tarjetas con el estado a mano; «Editar datos» (o tocar el nombre de una pieza) muestra todos los campos (`editando`). Próximos pasos para tildar. **Actividad** mezcla comentarios y cambios (Todo / Solo comentarios; más de 12 entradas se acortan). Clases `t3-*`.
 - Todo va dentro del `json` de siempre (sin regla nueva): `coms: [{i, n, av, col, t, x}]` (id, nombre, foto, color, ISO, texto), `pasos: [{i, t, q, f, ok}]` (texto, quién, fecha, hecho), y en `hist` se suman `n` (quién) y `h` (hora). El texto único de antes (`comentarios`) sigue ahí como «Notas anteriores», editable.
