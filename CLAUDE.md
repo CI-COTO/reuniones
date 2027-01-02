@@ -1,72 +1,42 @@
-# Reunión Diseño & Contenidos — Somos Coto
+# Reuniones y Seguimiento (Diseño & Contenidos, Somos Coto)
 
 Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: https://ci-coto.github.io/reuniones/
 
 ## Cómo trabajar acá
 - Idioma: español rioplatense (voseo) en la interfaz y en las respuestas. Trato amable y sofisticado.
+- **Ningún texto visible dice «tema» ni «tópico»** (pedido de Jony): el botón es «+ Agregar» y el campo, «Nombre». En el código sí se usa `tema`.
 - Cambios chicos y precisos; probar en el navegador antes de dar algo por terminado.
-- El repo es público (Pages): todo lo que se suba es visible. **No poner tareas reales en el archivo** (`SEMILLA` queda vacía): los datos viven en la nube.
-- **Versión visible**: abajo a la izquierda, en blanco sobre el rojo del menú (en celular, una etiqueta roja arriba de la barra de abajo) (`#app-version`, al final de `index.html`). Solo el número, sin fecha (ej.: `v1.05`). En cada cambio que se mergea, subir el número en 0.01 y avisarle al usuario el número nuevo.
-- **Fuentes propias**: Montserrat, Dosis, Roboto, Inter, Oswald y Permanent Marker salen de `/fuentes/fuentes.css` (carpeta `fuentes/` del repo `CI-COTO/ci-coto.github.io`), no de Google Fonts: hay computadoras que bloquean gstatic.com y las piezas salían en Times. No volver a enlazar Google Fonts.
+- El repo es público (Pages): todo lo que se suba es visible. **No poner datos reales en el archivo**: viven en la nube.
+- **Versión visible**: abajo a la izquierda (`#app-version`, al final de `index.html`). Solo el número, sin fecha. En cada cambio que se mergea, subir 0.01 y avisarle al usuario el número nuevo.
+- **Fuentes propias**: salen de `/fuentes/fuentes.css` (repo `CI-COTO/ci-coto.github.io`), no de Google Fonts: hay computadoras que bloquean gstatic.com.
 
-## Diseño (v1.01)
-- Desde la v2.0 vuelven las esquinas redondeadas (se sacó la regla global `border-radius:0!important`) y cada tarea es una tarjeta. Rojo `#E64535`.
-- Tus tareas (las que creaste, `creadoPor`, o si no tiene, `por`) llevan a la izquierda tu color del perfil (`--pf-yo`, clase `mia`). Al editar se guarda también `porCol` en el JSON (no cambia las reglas).
-- Los `textarea.auto` crecen solos (`field-sizing:content` y, si el navegador no lo soporta, `crecer()` en JS).
-- Encabezado: título y Bajar .csv; la fecha de la reunión va en su propia línea debajo. Debajo, la barra de reuniones (cada reunión tiene sus propias tareas).
-- Cada tarea es una fila de una línea (fecha, nombre, quién aprueba, piezas con equipo y estado, cantidad de piezas, y debajo el último comentario) que se abre para editar (`abiertas`, solo en memoria). Franja roja a la izquierda si vence en 3 días o menos.
+## Pantallas (v3.00)
+- **Tablero** (`tablero()`): reuniones por mes; el vigente arriba y los que pasaron, plegados. Eliminar una reunión no borra nada de lo que se sigue.
+- **Una reunión** (`reunion()`): En curso, Lo que viene, Ideas y Completado; la franja de lo que se completó desde la reunión anterior; el resumen en un párrafo. La de hoy y las que vienen se editan; las que pasaron se ven como quedaron. Con el lápiz se le cambia la fecha.
+- **Seguimiento** (`seguimiento()`): lo mismo, al día, entre reunión y reunión. Tiene botón propio en el menú. Las piezas arrancan plegadas.
+- **Historial** (`historial()`): Todo junto (más Carteleras, solo lectura) y Por reunión. Solo nombres y piezas, nunca tareas.
+- Cualquiera edita y cualquiera borra (con confirmación). En **Notas** queda quién hizo cada cambio (`log()`); lo que una persona repite en el día queda en un renglón.
+- El valor (`VAL`; «Somos Coto» primero y así escrito) se ve solo abajo, al lado de Notas.
+- No volver a poner: «Aprueba», próximos pasos, la etiqueta VENCIDA ni el cartel de quién edita.
+- Direcciones: `/reuniones/` (Tablero), `#seguimiento`, `#historial`, `#reunion-AAAA-MM-DD`, `#nueva` (abre el alta en Seguimiento; lo usa el Inicio).
 
-## Menú común de la plataforma (v1.06)
-- **Menú común de la plataforma** (desde v1.06): la página carga `/plataforma.css` y `/plataforma.js`, que viven en el repo `CI-COTO/ci-coto.github.io` (https://ci-coto.github.io/, el Inicio). Arman el menú lateral rojo igual en las cuatro páginas: Inicio, Carteleras, Plantillas y Reuniones con contadores, campanita de avisos, nombre y foto (`somoscoto.miNombre`, `somoscoto.miAvatar`), y debajo de la app actual sus secciones. Las secciones se *espejan*: el menú propio (`aside.side`, con Tablero, Resumen y Reuniones) sigue en el HTML pero escondido (`html.pf-on .side`), y el menú común copia sus botones `.s-nav[data-vista]` (texto, `.cnt`, `aria-current`) y les hace click. "Cambiar" usa el ingreso propio de Reuniones (`#s-cam`). Mientras se ve la pantalla de ingreso (`#app` escondido) el menú no se muestra. Cualquier cambio del menú se hace en `ci-coto.github.io`, no acá.
-
-## Usuario y menú propio (v1.03, hoy escondido por el menú común)
-- Usuario = el mismo de Plantillas: las dos apps están en `ci-coto.github.io` (mismo origen), así que comparten `localStorage`. El nombre se lee y se guarda en `somoscoto.miNombre` (JSON, la llave de Plantillas; hasta la v2.0 se llamaba `gastlyos.miNombre` y la copia `plataforma.js`). Sin nombre se muestra la pantalla «¿Cómo te llamás?»; «Cambiar» lo cambia también para Plantillas en esa compu. Sin contraseña.
-- Cada cambio en una tarea guarda `por` (nombre) y `porEl` (ISO) dentro del JSON; las nuevas, también `creadoPor`. Se muestra como «Última edición» al abrir la tarea. No cambia las reglas de Firestore (todo va dentro de `json`).
-- Menú lateral rojo como el de Plantillas (contraíble, preferencia compartida `somoscoto.menuMini`): Tablero, Resumen, Reuniones (lista de todas) y enlaces a Plantillas y Carteleras; abajo, el usuario. Las secciones se cambian con `body[data-vista]`. En celular: barra de abajo fija con las secciones y una barra roja arriba con la marca y el usuario; las tareas son tarjetas separadas y el editor va en una columna (etiquetas arriba de cada campo, cada pieza en su bloque).
-- El encabezado es claro (el rojo lo lleva el menú). El h1 (y el de la pantalla de ingreso) va en Montserrat 800 apretada, como el de Plantillas; los títulos de sección siguen en Dosis.
-- Al abrir por primera vez en una compu (sin copia local) se va a la última reunión con tareas (`actualAuto`), no a una vacía de hoy.
-
-## Foto de perfil (v1.05)
-- Pantalla oscura tipo Netflix (`#fotos`) con 9 opciones: Coqui (el perro con chomba de COTO) y 8 ilustraciones. Las imágenes viven en `avatares/<id>.jpg` (256×256), sin nombres debajo (el nombre queda como texto al pasar el mouse); la lista está en `AVATARES` dentro de `index.html`.
-- Solo se abre al tocar la foto del menú (desde v1.07 ya no aparece sola al entrar).
-- Se guarda en `somoscoto.miAvatar` (mismo navegador y mismo origen que Plantillas, así que Plantillas podría leerla). Sin foto se ve la inicial.
-- Al editar una tarea se guarda `porAv` junto a `por`, y "Última edición" muestra la foto chiquita.
-
-## Resumen (v1.09)
-- Dos modos: **Todas las reuniones** (por defecto, `general()`) cuenta la historia de cada tema con frases y los agrupa en Atrasado, Trabado, Quedó pendiente y no se volvió a hablar, En marcha, Sin empezar y sin fecha, Cerrado y Próximos 7 días; **Solo esta reunión** es el listado de siempre para Teams (`armar()`). "Copiar resumen" copia el que se ve. Se escribe con reglas fijas, sin IA ni servicios externos.
-- Un tema = la tarea y sus copias en reuniones siguientes: `nueva()` copia las no terminadas con `de` = id de la anterior; si alguien la volvió a escribir a mano, se une por el nombre.
-- `hist` en cada tarea (`anotar()`): `{t: día, k: pieza ('' = la tarea), c: 'estado'|'limite', de, a}`. La copia se lleva la historia. Las piezas llevan un id `k` desde su primera edición. Lo cambiado antes de la v1.09 no tiene fecha: por eso dice "ya está lista" sin el día.
-- El contador de Reuniones del menú y del Inicio (`plataforma.js`) saltea las tareas que ya pasaron a una reunión siguiente.
-
-## Banco de ideas: ideas y proyectos a futuro (v2.04)
-- Bloque `#ideas` del Tablero, entre «Lo que viene» y «Completadas». Sin fecha, el mismo en todas las reuniones. Cada uno: tipo (idea o proyecto), título, detalle, quién lo propuso, me gusta, comentarios, Editar (con Borrar) y «Pasar a tarea».
-- Se guardan en la misma colección `reunion` y con la misma forma `{json, u}` (**sin regla nueva**): el JSON lleva `tipo: 'idea'|'proyecto'`, `titulo`, `detalle`, `creado`, `creadoPor`, `creadoAv`, `creadoCol`, `votos: [{i, n}]` y `coms`. **Nunca `nombre`**: por eso el Inicio y los avisos (`plataforma.js`) no las cuentan como tareas.
-- Viven en el mismo mapa `tareas` y se guardan con el mismo `subir()`/`fundir()`. `esIdea(d)` las separa: `reu()` les da `''` y `reuniones()` las saltea, así no entran en Tablero, Resumen, Teams, .csv ni en la reunión siguiente.
-- «Pasar a tarea» crea una tarea en «Lo que viene» de la reunión abierta, con `idea` = id de la idea, el detalle en `comentarios` y los comentarios. La idea no se borra: se esconde mientras exista alguna tarea con ese `idea`; si se borra la tarea, vuelve al Banco de ideas.
-
-## Tarea abierta: línea de tiempo (v2.02)
-- Piezas en tarjetas con el estado a mano; «Editar datos» (o tocar el nombre de una pieza) muestra todos los campos (`editando`). Próximos pasos para tildar. **Actividad** mezcla comentarios y cambios (Todo / Solo comentarios; más de 12 entradas se acortan). Clases `t3-*`.
-- Todo va dentro del `json` de siempre (sin regla nueva): `coms: [{i, n, av, col, t, x}]` (id, nombre, foto, color, ISO, texto), `pasos: [{i, t, q, f, ok}]` (texto, quién, fecha, hecho), y en `hist` se suman `n` (quién) y `h` (hora). El texto único de antes (`comentarios`) sigue ahí como «Notas anteriores», editable.
-- «N nuevos»: `reunion.vistos` en el navegador (fecha del último comentario visto por tarea; la llave vacía es desde cuándo se cuenta). Lo que se está escribiendo queda en `reunion.borrador`.
-- Resumen, Teams y .csv suman los pasos pendientes y los comentarios (`notas()`).
-
-## Tarea completada (v2.03)
-- La tarea queda «Completada» sola cuando todas sus piezas están en «Lista», y vuelve atrás si se reabre una o se suma otra sin terminar. No se guarda nada: lo calcula `info(d).lista` a partir de las piezas (sin campo ni regla nueva). Sin piezas no se completa, y una pieza recién sumada y en blanco no cuenta (`enBlanco()`).
-- En el Tablero sale de «En curso» o «Lo que viene» y pasa al bloque «Completadas» (`#completadas`, al final; sin completadas no aparece). Lo decide `lugar(d)`; `etapa` no cambia, así que al reabrirla vuelve a su bloque.
-- Se ve en la fila (`.v2-comp`), en la columna Bloque del .csv, en Teams («Completadas», sea de En curso o de Lo que viene) y en el Inicio, que ya no las cuenta ni las lista en curso. `plataforma.js` repite la misma cuenta: si cambia una, cambiar la otra.
-
-## Guardado (v2.02): no pierde cambios
-- `cambiar()` → `ensuciar()` anota la tarea en `pend` y en `reunion.pend.<id>` (`{base, d, borrar, rev, env}`; `base` = cómo estaba en la nube al empezar a editar) → `subir()`: lee la tarea, combina con `fundir(base, mío, nube)` campo por campo y pieza por pieza, y escribe con `currentDocument.updateTime`: si otra persona escribió en el medio, la nube lo rechaza y se repite. **No volver a escribir la tarea entera sin pasar por `subir()`.**
-- Si los dos cambiaron el mismo dato queda lo propio y se pregunta (`choques`). Si falla, se reintenta solo (5 a 60 s, al volver la conexión y al volver a la pestaña) y se ve «Sin subir». Borrar también queda pendiente.
-- Una lectura empezada antes de la última edición se descarta (`toque`). Las piezas viejas sin `k` reciben `v0`, `v1`… (`norm`), igual en todas las compus.
-
-## Ícono
-- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: dos globos de diálogo blancos sobre el cuadrado rojo, de la misma familia que los íconos de Carteleras y Plantillas. Se enlazan en el `<head>`.
+## Cómo está armado el código
+- `pintar()` rehace `#v3` y `#capas` (las ventanas) desde `S` (dónde se está) y `U` (formularios abiertos). Lo que se está escribiendo y el cursor vuelven solos a su lugar: **cada campo lleva un `data-k` único**.
+- Clics `data-a="acción:id"` → `AC`; cambios `data-c` → `CA`; formularios `data-s` → `EN`.
+- Las fechas escritas con teclado se guardan al salir del campo; las del calendario, enseguida.
+- Lo que llega de otra persona redibuja con `pintarLejos()`, que espera si se está escribiendo una fecha o apretando un botón.
+- Los estilos cuelgan de `:is(#v3,#capas)` para no mezclarse con el menú común. El ancho se mira con `@container v3`: 760px o menos es celular.
 
 ## Datos
-- Firestore del proyecto `plantillasform` (el mismo de Plantillas), colección `reunion`, por REST con la API key pública.
-- Cada doc: `{ json: string (la tarea entera en JSON), u: string (fecha ISO de la última edición) }`.
-- Regla publicada en Firebase (la publica el usuario a mano):
+- Firestore del proyecto `plantillasform`, colección `reunion`, por REST. Cada documento es `{ json: string, u: fecha ISO }`.
+  - `v3-t-*`: `{v:3,tipo:'tema',n,etapa:'curso'|'viene',cur,val,d,creado,creadoPor, ps:[{k,n,mail,d}], ts:[{k,p,n,eq,lim,envio,h}], coms:[{i,n,av,col,t,x}], log:[{k,d,q,de,t,x}]}`. `ps` son las piezas y `ts` las tareas (`p` = la pieza). `h` es la historia: `[[día, estado 0 a 4]]`.
+  - `v3-i-*`: ideas y proyectos (`titulo`, `detalle`, `votos`, `coms`). «Pasar a Lo que viene» crea un `v3-t-*` con `idea` = su id; la idea se esconde mientras ese exista.
+  - `v3-r-FECHA`: una reunión. Cuando pasó lleva `res`, su resumen (`resumir()`), para dibujar el Tablero y el Historial sin leer la copia entera.
+  - `v3f-FECHA`: la copia de cómo quedó todo ese día. La escribe una sola vez el primero que abre la página después de esa fecha, antes de cualquier cambio (`congelar()`). Queda fuera del rango `v3-`, así no se lee cada minuto.
+  - **Los documentos sin `v3` son de la versión anterior (hasta v2.04)**: no se leen, no se tocan y quedan como respaldo.
+- Las reuniones no tienen copias de las tareas: todo se calcula «a tal fecha» con `h` (`est`, `finP`, `finT`, `lugar`, `temasDe`, `entre`).
+- Lo completo no se guarda: sale de las tareas (`finT()`). `plataforma.js` repite la cuenta para el Inicio y el número del menú: si cambia una, cambiar la otra.
+- Regla publicada en Firebase (la publica el usuario a mano; la v3 no la cambió):
   ```
   match /reunion/{id} {
     allow read, delete: if true;
@@ -76,12 +46,20 @@ Página estática (un solo `index.html`, sin build) publicada en GitHub Pages: h
       && request.resource.data.u is string;
   }
   ```
-- Copia local en `localStorage` (`reunion.tareas`); trae todo al abrir, cada 60 s y al volver a la pestaña; las tareas abiertas, de a una, cada 15 s (`refrescar`).
 
-## Apps hermanas (comparten el menú común y el usuario, no los datos)
-- Carteleras: https://ci-coto.github.io/carteleras/ (repo CI-COTO/carteleras)
-- Plantillas: https://ci-coto.github.io/plantillas/ (repo CI-COTO/plantillas)
-- Acá están en el menú lateral. Las otras dos tienen su enlace "Reuniones".
+## Guardado: no pierde cambios
+- `cambiar()`, `crear()` y `sacar()` → `ensuciar()` anota en `pend` y en el navegador (`reunion.v3p.<id>`) → `subir()`: lee, combina con `fundir(base, mío, nube)` campo por campo y escribe con `currentDocument.updateTime`; si otra persona escribió en el medio, la nube lo rechaza y se repite. **No escribir nunca un documento sin pasar por `subir()`.**
+- Si los dos cambiaron el mismo dato queda lo propio y el aviso ofrece dejar lo de la otra persona. Si falla, reintenta solo y avisa cuántos cambios faltan subir.
+- Deshacer (`foto()` … `deshacer()`) revierte solo lo propio, aunque en el medio haya llegado algo de otra persona.
+- Trae todo al abrir, cada 60 s y al volver a la pestaña; lo que está abierto, cada 15 s.
+
+## Menú común de la plataforma
+- `/plataforma.css` y `/plataforma.js` viven en `CI-COTO/ci-coto.github.io`: menú, campanita, nombre, foto y color. Acá se monta con `app:'reu'`, `activo()` (Reuniones o Seguimiento) e `ir()` (cambia de pantalla sin recargar). Las secciones Tablero e Historial se espejan de los botones `.side [data-sub]`.
+- El menú `.side` y el ingreso `#login` propios se ven solo si no cargó `plataforma.js`.
+- `avatares/` la usan todas las páginas: no borrarla.
+
+## Apps hermanas
+- Carteleras (`CI-COTO/carteleras`) y Plantillas (`CI-COTO/plantillas`): comparten el menú y el usuario. El Historial lee `comunicaciones` de Carteleras (proyecto `calendario-cartelera`), sin escribir.
 
 ## Cómo probar
-- `python3 -m http.server` en la carpeta y abrir `index.html`.
+- Armar una carpeta con `ci-coto.github.io` en la raíz y este repo en `reuniones/`, servirla con `python3 -m http.server` y abrir `/reuniones/`. Ojo: así lee y escribe los datos reales; para probar cambios, interceptar `firestore.googleapis.com`.
